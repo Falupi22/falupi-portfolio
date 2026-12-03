@@ -2,35 +2,34 @@ import type { Dict } from './he';
 
 /** Spanish interface text. Must have the same keys as he.ts. */
 const es: Dict = {
-  name: 'Tal Frumkin',
   meta: {
-    siteName: 'Tal Frumkin | Desarrollador Full-Stack y escritor',
+    siteName: '{name} | Desarrollador Full-Stack y escritor',
     home: {
-      title: 'Tal Frumkin | Desarrollador Full-Stack, copywriter y poeta',
+      title: '{name} | Desarrollador Full-Stack, copywriter y poeta',
       description:
-        'Tal Frumkin, desarrollador full-stack en TypeScript, Node.js, React y Python. Proyectos destacados y servicios de desarrollo, copywriting y escritura creativa.',
+        '{name}, desarrollador full-stack en TypeScript, Node.js, React y Python. Proyectos destacados y servicios de desarrollo, copywriting y escritura creativa.',
     },
     projects: {
-      title: 'Proyectos | Tal Frumkin',
-      description: 'Proyectos de Tal Frumkin: aplicaciones web, microservicios, funciones en la nube, apps de escritorio y plugins, todos de código abierto en GitHub.',
+      title: 'Proyectos | {name}',
+      description: 'Proyectos de {name}: aplicaciones web, microservicios, funciones en la nube, apps de escritorio y plugins, todos de código abierto en GitHub.',
     },
     services: {
-      title: 'Servicios: desarrollo, copywriting y poesía | Tal Frumkin',
+      title: 'Servicios: desarrollo, copywriting y poesía | {name}',
       description: 'Desarrollo web, copywriting en hebreo e inglés y poemas por encargo para eventos y marcas. Ejemplos y contacto.',
     },
     contact: {
-      title: 'Contacto | Tal Frumkin',
+      title: 'Contacto | {name}',
       description: '¿Quieres trabajar juntos en un proyecto de desarrollo, un texto o un poema? Déjame un mensaje y te responderé.',
     },
     privacy: {
-      title: 'Política de privacidad | Tal Frumkin',
+      title: 'Política de privacidad | {name}',
       description: 'Qué información recoge este sitio, para qué, cómo se guarda y cuáles son tus derechos.',
     },
     accessibility: {
-      title: 'Declaración de accesibilidad | Tal Frumkin',
+      title: 'Declaración de accesibilidad | {name}',
       description: 'La declaración de accesibilidad del sitio: lo que se hizo para cumplir la norma israelí 5568 y WCAG 2.1 nivel AA, y cómo contactarme.',
     },
-    notFound: { title: 'Página no encontrada | Tal Frumkin', description: 'La página que buscas no existe.' },
+    notFound: { title: 'Página no encontrada | {name}', description: 'La página que buscas no existe.' },
   },
   nav: {
     home: 'Inicio',
@@ -48,11 +47,11 @@ const es: Dict = {
   hero: {
     hello: 'Hola, soy',
     rolesLabel: 'Lo que hago',
-    roles: ['Desarrollador full-stack', 'Constructor de back ends', 'Copywriter', 'Poeta'],
-    intro:
-      'Construyo aplicaciones web, sistemas de back end y pequeñas herramientas que resuelven problemas reales, con TypeScript, Node.js, React y Python. Y cuando el código descansa, escribo.',
     ctaProjects: 'Ver proyectos',
     ctaContact: 'Hablemos',
+    status: 'Disponible para nuevos proyectos',
+    tickerPause: 'Pausar el texto en movimiento',
+    tickerPlay: 'Reproducir el texto en movimiento',
     scroll: 'Desplázate hacia abajo',
   },
   home: {
@@ -60,17 +59,7 @@ const es: Dict = {
     featuredIntro: 'Una selección de mis trabajos más grandes: sistemas completos de punta a punta, servicios en la nube y algunos proyectos por diversión.',
     allProjects: 'Todos los proyectos',
     skillsTitle: 'Caja de herramientas',
-    skills: [
-      { title: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Zustand', 'TanStack Query', 'MUI', 'Chakra UI', 'Tailwind CSS'] },
-      { title: 'Backend', items: ['Node.js', 'Fastify', 'Express', 'Socket.IO', 'Python', 'Java', 'C#'] },
-      { title: 'Datos y mensajería', items: ['PostgreSQL', 'Prisma', 'MongoDB', 'Redis', 'RabbitMQ', 'Firebase'] },
-      { title: 'Nube y DevOps', items: ['Docker', 'Kubernetes', 'Skaffold', 'AWS Lambda', 'Kinesis', 'Vercel', 'Railway'] },
-    ],
     aboutTitle: 'Sobre mí',
-    about: [
-      'Soy desarrollador full-stack y me gusta llevar una idea hasta producción: desde la arquitectura y la base de datos, pasando por la API, hasta una interfaz agradable de usar.',
-      'Muchos de mis proyectos nacieron de aficiones, como el ciclismo, los juegos o una búsqueda de empleo, y se convirtieron en sistemas reales. Además del código escribo poesía y textos, y creo que las buenas palabras importan tanto como el buen código.',
-    ],
     servicesTitle: 'No solo código',
     servicesBody: 'Además de desarrollar, escribo: textos para sitios web y marcas, y poemas por encargo para los momentos en que importa decir lo correcto.',
     servicesCta: 'Ver servicios',
@@ -89,6 +78,7 @@ const es: Dict = {
     live: 'Sitio en vivo',
     stack: 'Tecnologías',
     highlights: 'Lo más destacado',
+    statusLabel: 'Estado',
     status: { live: 'En vivo', beta: 'Beta', archived: 'Archivado', exercise: 'Ejercicio técnico' },
     moreTitle: 'Más en GitHub',
     moreIntro: 'Repositorios más pequeños, juegos y ejercicios.',
@@ -100,26 +90,6 @@ const es: Dict = {
   services: {
     title: 'Servicios',
     intro: 'Código y palabras. Puedes contratar cada servicio por separado o combinarlos, por ejemplo un sitio web nuevo junto con sus textos.',
-    items: [
-      {
-        id: 'dev',
-        title: 'Desarrollo web y de software',
-        body: 'Sitios y aplicaciones web de punta a punta, APIs, automatizaciones e integraciones entre sistemas.',
-        points: ['Aplicaciones en React y TypeScript', 'Back ends en Node.js y Python', 'Bases de datos, colas y la nube', 'Sitios rápidos, accesibles y optimizados para SEO'],
-      },
-      {
-        id: 'copy',
-        title: 'Copywriting',
-        body: 'Textos que la gente realmente lee: para sitios web, landing pages, productos y redes sociales.',
-        points: ['Textos para sitios web y landing pages', 'Páginas “Sobre nosotros” e historia de marca', 'Descripciones de productos y microcopy', 'Hebreo e inglés'],
-      },
-      {
-        id: 'poetry',
-        title: 'Poesía y escritura creativa',
-        body: 'Un poema personal para un evento, un brindis que no suena como todos, o un texto con alma para una marca.',
-        points: ['Poemas por encargo para bodas, cumpleaños y eventos', 'Letras de canciones y spoken word', 'Textos creativos para marcas', 'Edición y pulido de textos existentes'],
-      },
-    ],
     poetryTitle: 'Del cuaderno',
     poetryIntro: 'Algunas muestras de mi escritura.',
     placeholder: 'Texto de ejemplo, se reemplazará por un poema real',
@@ -194,7 +164,7 @@ const es: Dict = {
         h: 'Qué se recoge',
         p: [
           'Formulario de contacto: nombre, correo, asunto y mensaje, solo si decides enviarlos. Darlos es voluntario, pero sin ellos no puedo responderte.',
-          'Datos técnicos: el proveedor de alojamiento (Vercel) registra temporalmente datos básicos de acceso, como la dirección IP, el tipo de navegador y la hora de la visita, por seguridad y operación.',
+          'Datos técnicos: el proveedor de alojamiento (Railway) registra temporalmente datos básicos de acceso, como la dirección IP, el tipo de navegador y la hora de la visita, por seguridad y operación.',
           'El sitio no usa cookies, ni analítica, ni píxeles publicitarios. Tus preferencias de accesibilidad e idioma se guardan solo en tu navegador (localStorage) y nunca me llegan.',
         ],
       },
@@ -206,7 +176,7 @@ const es: Dict = {
         h: 'Dónde se guarda',
         p: [
           'Los mensajes del formulario no se guardan en una base de datos del sitio. Se reenvían a mi correo mediante el servicio Resend y se guardan allí como cualquier correo.',
-          'Los proveedores (Vercel y Resend) operan también fuera de Israel, incluido Estados Unidos, y están obligados a proteger la información según sus condiciones de servicio.',
+          'Los proveedores (Railway y Resend) operan también fuera de Israel, incluido Estados Unidos, y están obligados a proteger la información según sus condiciones de servicio.',
           'Los mensajes se guardan mientras sea necesario para atenderlos y se borran si lo pides.',
         ],
       },

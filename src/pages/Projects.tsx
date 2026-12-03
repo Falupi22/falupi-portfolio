@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { projects, moreRepos, type Category } from '../content/projects';
+import { moreRepos, projects, type Category } from '../content';
 import { useI18n } from '../i18n';
 import { ExternalLink } from '../components/ExternalLink';
 import { PageHeader } from '../components/PageHeader';
-import { ProjectCard } from '../components/ProjectCard';
+import { ProjectRow } from '../components/ProjectRow';
+import { SectionHead } from '../components/SectionHead';
 
 const FILTERS: ('all' | Category)[] = ['all', 'web', 'backend', 'desktop', 'fun'];
 
@@ -21,33 +22,37 @@ export function Projects() {
             {FILTERS.map((f) => (
               <button key={f} type="button" className="filter" aria-pressed={filter === f} onClick={() => setFilter(f)}>
                 {t.projects.filters[f]}
+                <span className="filter-count" aria-hidden="true">
+                  {f === 'all' ? projects.length : projects.filter((p) => p.categories.includes(f)).length}
+                </span>
               </button>
             ))}
           </div>
           <p className="sr-only" aria-live="polite">
             {t.projects.showing(shown.length)}
           </p>
-          <div className="grid cards-grid">
-            {shown.map((p) => (
-              <ProjectCard key={p.slug} project={p} headingLevel={2} />
+          <div className="rows">
+            {shown.map((p, i) => (
+              <ProjectRow key={p.slug} project={p} index={i} headingLevel={2} />
             ))}
           </div>
         </div>
       </section>
       <section className="section section-tint" aria-labelledby="more-title">
         <div className="container">
-          <header className="section-head">
-            <h2 id="more-title">{t.projects.moreTitle}</h2>
-            <p>{t.projects.moreIntro}</p>
-          </header>
+          <SectionHead id="more-title" title={t.projects.moreTitle} intro={t.projects.moreIntro} />
           <ul className="repo-list">
             {moreRepos.map((r) => (
-              <li key={r.repo} className="card repo-item">
+              <li key={r.repo} className="repo-item">
                 <ExternalLink href={r.repo} className="repo-name">
                   <span dir="ltr">{r.name}</span>
                 </ExternalLink>
                 <p>{r.text[lang]}</p>
-                {r.lang !== '—' && <span className="chip" dir="ltr">{r.lang}</span>}
+                {r.language && (
+                  <span className="tag" dir="ltr">
+                    {r.language}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

@@ -1,0 +1,49 @@
+# Project page: /<lang>/projects/wi-bye/  (the folder name is the URL)
+# Field guide: content/README.md
+
+# Position in lists (1 = first). featured: true = also on the home page.
+order: 6
+featured: true
+year: 2024
+repo: https://github.com/Falupi22/wi-bye
+# categories (for the filter): web | backend | desktop | fun
+categories:
+  - desktop
+stack:
+  - Python 3.12
+  - Windows
+  - PyInstaller
+  - Plyer
+# Picture on the project list and page: put an image in THIS folder and write its
+# file name, e.g.  cover: cover.png   ('' = use the drawn icon below instead)
+cover: ''
+# Drawn icon used when there is no cover: bike, alert, calendar, chart, cloud, wifi, cube, puzzle
+icon: wifi
+# Optional screenshots for the project page (files in THIS folder):
+#   - file: screen-1.png
+#     alt: { he: תיאור התמונה, en: What the image shows, es: Qué muestra la imagen }
+screenshots: []
+he:
+  title: Wi-Bye
+  tagline: האפליקציה שדואגת שתישארו מחוברים
+  summary: אפליקציית Windows ב-Python למקומות עם הרבה רשתות Wi-Fi לא יציבות. שומרים את הרשתות באזור עם הסיסמאות שלהן, והאפליקציה סורקת ומתחברת לרשת אחרת כל עוד אין חיבור לאינטרנט.
+  highlights:
+    - רשימת רשתות וסיסמאות שמוגדרת פעם אחת
+    - סריקה וחיבור אוטומטיים עד שיש אינטרנט
+    - אפליקציית דסקטופ ל-Windows, נארזת עם PyInstaller
+en:
+  title: Wi-Bye
+  tagline: The app that keeps you online
+  summary: A Python app for Windows, made for places with many unstable Wi-Fi networks. Save the networks around you with their passwords, and it scans and connects to another one for as long as you are offline.
+  highlights:
+    - Networks and passwords are set up once
+    - Automatic scanning and reconnecting until you are online
+    - Windows desktop app, packaged with PyInstaller
+es:
+  title: Wi-Bye
+  tagline: La app que te mantiene conectado
+  summary: Una aplicación en Python para Windows, pensada para lugares con muchas redes Wi-Fi inestables. Guardas las redes de la zona con sus contraseñas y la app escanea y se conecta a otra mientras no tengas internet.
+  highlights:
+    - Las redes y contraseñas se configuran una sola vez
+    - Escaneo y reconexión automáticos hasta tener internet
+    - App de escritorio para Windows, empaquetada con PyInstaller

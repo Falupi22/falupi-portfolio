@@ -1,0 +1,27 @@
+# Smaller repositories, listed under "More on GitHub" on the Projects page.
+# language: shown as a small tag ("" hides it)
+
+- name: The Ultimate TicTacToe
+  repo: https://github.com/Falupi22/theultimatetictactoe
+  language: C#
+  he: איקס-עיגול גמיש
+  en: Flexible tic-tac-toe
+  es: Tres en raya flexible
+- name: Simple Online Bingo
+  repo: https://github.com/Falupi22/simpleonlinebingo
+  language: C#
+  he: משחק בינגו מקוון על TCP, כולל השרת (2018)
+  en: Online bingo game over TCP, with its server (2018)
+  es: Bingo en línea sobre TCP, con su servidor (2018)
+- name: Version Notifier
+  repo: https://github.com/Falupi22/version-notifier
+  language: ''
+  he: חיפוש אוטומטי של גרסאות חדשות לספריות שלך
+  en: Automatic search for new versions of your libraries
+  es: Búsqueda automática de nuevas versiones de tus librerías
+- name: Backstage × Komodor
+  repo: https://github.com/Falupi22/backstage-komodor
+  language: ''
+  he: פלאגין אינטגרציה של Komodor ל-Backstage
+  en: Komodor integration plugin for Backstage
+  es: Plugin de integración de Komodor para Backstage

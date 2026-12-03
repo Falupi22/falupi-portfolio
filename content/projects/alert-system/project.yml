@@ -1,0 +1,63 @@
+# Project page: /<lang>/projects/alert-system/  (the folder name is the URL)
+# Field guide: content/README.md
+
+# Position in lists (1 = first). featured: true = also on the home page.
+order: 2
+featured: true
+# status: live | beta | archived | exercise  (delete the line for none)
+status: exercise
+year: 2025
+repo: https://github.com/Falupi22/alert-system-exercise
+# categories (for the filter): web | backend | desktop | fun
+categories:
+  - backend
+  - web
+stack:
+  - TypeScript
+  - Node.js
+  - React
+  - RabbitMQ
+  - Redis
+  - Socket.IO
+  - Docker
+  - Kubernetes
+  - Skaffold
+# Picture on the project list and page: put an image in THIS folder and write its
+# file name, e.g.  cover: cover.png   ('' = use the drawn icon below instead)
+cover: ''
+# Drawn icon used when there is no cover: bike, alert, calendar, chart, cloud, wifi, cube, puzzle
+icon: alert
+# Optional screenshots for the project page (files in THIS folder):
+#   - file: screen-1.png
+#     alt: { he: תיאור התמונה, en: What the image shows, es: Qué muestra la imagen }
+screenshots: []
+he:
+  title: מערכת הפצת התרעות
+  tagline: התרעות חירום בזמן אמת, בארכיטקטורת מיקרו-שירותים
+  summary: מערכת שמקבלת התרעות חירום ממקורות שונים בזמן אמת ומפיצה אותן למספר גדול של לקוחות. צד השרת בנוי משלושה מיקרו-שירותים ב-TypeScript, עם RabbitMQ ו-Redis ביניהם, ופריסה מקומית כאשכול Kubernetes.
+  highlights:
+    - Listener שמקבל את הנתונים הגולמיים ומכניס אותם לתור ב-RabbitMQ
+    - Processor שמאגד אירועים ב-Redis ומטפל בכפילויות
+    - Notify שמפיץ את ההתרעות ללקוחות דרך Redis Pub/Sub ו-Socket.IO
+    - פריסת כל צד השרת בפקודה אחת עם Skaffold
+    - מסמך תכנון שמסביר את ההחלטות ואת אפשרויות ההרחבה
+en:
+  title: Alert Distribution System
+  tagline: Real-time emergency alerts on a microservices architecture
+  summary: Receives emergency alerts from several sources in real time and delivers them to a large number of clients. The back end is three TypeScript microservices connected by RabbitMQ and Redis, deployed locally as a Kubernetes cluster.
+  highlights:
+    - Listener service that takes raw data and queues it in RabbitMQ
+    - Processor service that aggregates events in Redis and removes duplicates
+    - Notify service that pushes alerts to clients through Redis Pub/Sub and Socket.IO
+    - One-command deployment of the whole back end with Skaffold
+    - Design document covering the trade-offs and how it scales
+es:
+  title: Sistema de distribución de alertas
+  tagline: Alertas de emergencia en tiempo real con microservicios
+  summary: Recibe alertas de emergencia de varias fuentes en tiempo real y las distribuye a una gran cantidad de clientes. El back end son tres microservicios en TypeScript conectados con RabbitMQ y Redis, desplegados localmente como un clúster de Kubernetes.
+  highlights:
+    - Servicio Listener que recibe los datos y los encola en RabbitMQ
+    - Servicio Processor que agrega eventos en Redis y elimina duplicados
+    - Servicio Notify que envía las alertas a los clientes con Redis Pub/Sub y Socket.IO
+    - Despliegue de todo el back end con un solo comando usando Skaffold
+    - Documento de diseño con las decisiones y la escalabilidad

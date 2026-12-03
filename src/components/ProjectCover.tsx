@@ -1,7 +1,11 @@
-import type { Project } from '../content/projects';
+import type { CoverIcon, Project } from '../content';
 
-/** Decorative, generated cover art for a project card (no image files needed). */
-const art: Record<Project['icon'], JSX.Element> = {
+/**
+ * Project picture. Uses the project's cover image when content/projects/<slug>/
+ * has one (`cover:` in project.yml); otherwise draws the project's line icon on
+ * a blueprint grid. Decorative: the project title is always right next to it.
+ */
+const art: Record<CoverIcon, JSX.Element> = {
   bike: (
     <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="30" cy="62" r="16" />
@@ -18,7 +22,7 @@ const art: Record<Project['icon'], JSX.Element> = {
   ),
   calendar: (
     <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="24" y="24" width="72" height="62" rx="8" />
+      <rect x="24" y="24" width="72" height="62" rx="4" />
       <path d="M24 42h72M44 16v14M76 16v14" />
       <path d="M44 62l10 10 22-20" />
     </g>
@@ -55,12 +59,16 @@ const art: Record<Project['icon'], JSX.Element> = {
   ),
 };
 
-export function ProjectCover({ icon }: { icon: Project['icon'] }) {
+export function ProjectCover({ project, className = '', eager = false }: { project: Project; className?: string; eager?: boolean }) {
   return (
-    <div className={`cover cover-${icon}`} aria-hidden="true">
-      <svg viewBox="0 0 120 100" width="120" height="100" focusable="false">
-        {art[icon]}
-      </svg>
+    <div className={`cover ${project.cover ? 'cover-image' : 'cover-art'} ${className}`} aria-hidden="true">
+      {project.cover ? (
+        <img src={project.cover} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width="1200" height="800" />
+      ) : (
+        <svg viewBox="0 0 120 100" width="120" height="100" focusable="false">
+          {art[project.icon]}
+        </svg>
+      )}
     </div>
   );
 }

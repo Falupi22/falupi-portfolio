@@ -34,10 +34,10 @@ for (const url of routes) {
   await write(join(dist, url, 'index.html'), page(url));
 }
 
-// 404 page (served by Vercel for unknown URLs, with a 404 status).
+// 404 page (served by server/index.ts for unknown URLs, with a 404 status).
 await write(join(dist, '404.html'), page('/he/__not-found__/'));
 
-// "/" -> "/he/". vercel.json redirects at the edge; this file covers any other host.
+// "/" -> "/he/". server/index.ts redirects; this file covers static-only hosts.
 const target = `${site.url}/he/`;
 await write(
   join(dist, 'index.html'),

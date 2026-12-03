@@ -1,9 +1,10 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import yaml from '@rollup/plugin-yaml';
 
 /**
- * Serves /api/contact from api/contact.ts during `npm run dev`,
- * so the contact form works locally exactly as it will on Vercel.
+ * Serves /api/contact from server/contact.ts during `npm run dev`,
+ * so the contact form works locally exactly as it does in production.
  */
 function localApi(): Plugin {
   return {
@@ -28,7 +29,7 @@ function localApi(): Plugin {
           headers,
           body: Buffer.concat(chunks),
         });
-        const mod = await server.ssrLoadModule('/api/contact.ts');
+        const mod = await server.ssrLoadModule('/server/contact.ts');
         const response: Response = await mod.POST(request);
         res.statusCode = response.status;
         response.headers.forEach((v, k) => res.setHeader(k, v));
@@ -39,6 +40,8 @@ function localApi(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), localApi()],
+  plugins: [react(), yaml(), localApi()],
+  // Content files in /content are watched too, so edits show up instantly in dev.
+  server: { watch: { ignored: ['**/dist/**', '**/dist-server/**'] } },
   build: { target: 'es2020', cssCodeSplit: false },
 });

@@ -9,7 +9,7 @@
 import { site } from '../config/site';
 import { dicts } from '../i18n';
 import { DEFAULT_LANG, LANGS, LANG_META, localePath, splitPath, type Lang } from '../i18n/languages';
-import { findProject, projects } from '../content/projects';
+import { findProject, profile, projects, services } from '../content';
 
 export interface Head {
   lang: Lang;
@@ -41,15 +41,15 @@ const personId = `${site.url}/#person`;
 const websiteId = `${site.url}/#website`;
 
 function person(lang: Lang) {
-  const t = dicts[lang];
   return {
     '@type': 'Person',
     '@id': personId,
-    name: t.name,
-    alternateName: lang === 'he' ? dicts.en.name : dicts.he.name,
+    name: profile.name[lang],
+    alternateName: lang === 'he' ? profile.name.en : profile.name.he,
     url: abs(localePath(lang, '/')),
     image: abs(site.ogImage),
-    jobTitle: t.hero.roles[0],
+    jobTitle: profile.roles[lang][0],
+    slogan: profile.slogan[lang].join(' '),
     knowsAbout: ['TypeScript', 'React', 'Node.js', 'Python', 'PostgreSQL', 'Docker', 'Kubernetes', 'AWS', 'Copywriting', 'Poetry'],
     knowsLanguage: ['he', 'en'],
     sameAs: [site.github, site.linkedin].filter(Boolean),
@@ -121,8 +121,8 @@ export function getHead(pathname: string): Head {
     });
   } else if (project) {
     const pt = project.text[lang];
-    const long = `${pt.title}: ${pt.tagline} | ${t.name}`;
-    title = long.length <= 65 ? long : `${pt.title} | ${t.nav.projects} | ${t.name}`;
+    const long = `${pt.title}: ${pt.tagline} | ${profile.name[lang]}`;
+    title = long.length <= 65 ? long : `${pt.title} | ${t.nav.projects} | ${profile.name[lang]}`;
     description = pt.summary.length > 160 ? `${pt.summary.slice(0, 157).replace(/\s+\S*$/, '')}…` : pt.summary;
     ogType = 'article';
     graph.push(
@@ -151,10 +151,10 @@ export function getHead(pathname: string): Head {
       person(lang),
       page('WebPage', title, description),
       breadcrumbs(lang, [{ name: t.nav.services, path: rest }]),
-      ...t.services.items.map((s) => ({
+      ...services.map((s) => ({
         '@type': 'Service',
-        name: s.title,
-        description: s.body,
+        name: s.text[lang].title,
+        description: s.text[lang].body,
         provider: { '@id': personId },
         areaServed: site.country,
         availableLanguage: ['he', 'en'],

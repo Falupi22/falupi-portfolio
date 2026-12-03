@@ -1,11 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
-import { findProject, projects } from '../content/projects';
+import { findProject, projects } from '../content';
 import { useI18n } from '../i18n';
 import { ExternalLink } from '../components/ExternalLink';
 import { Icon } from '../components/Icon';
 import { PageHeader } from '../components/PageHeader';
-import { ProjectCard } from '../components/ProjectCard';
 import { ProjectCover } from '../components/ProjectCover';
+import { ProjectRow } from '../components/ProjectRow';
+import { SectionHead } from '../components/SectionHead';
 import { NotFound } from './NotFound';
 
 export function ProjectDetail() {
@@ -28,38 +29,44 @@ export function ProjectDetail() {
         </nav>
       </PageHeader>
 
-      <article className="section">
+      <article className="section detail-section">
         <div className="container detail">
           <div className="detail-main">
+            <ProjectCover project={project} className="detail-cover" eager />
             <p className="detail-summary">{pt.summary}</p>
             <h2>{t.projects.highlights}</h2>
-            <ul className="check-list">
+            <ol className="num-list">
               {pt.highlights.map((h) => (
-                <li key={h}>
-                  <Icon name="check" className="icon icon-sm" />
-                  <span>{h}</span>
-                </li>
+                <li key={h}>{h}</li>
               ))}
-            </ul>
+            </ol>
+            {project.screenshots.length > 0 && (
+              <div className="shots">
+                {project.screenshots.map((s) => (
+                  <figure key={s.src} className="shot">
+                    <img src={s.src} alt={s.alt[lang]} loading="lazy" decoding="async" />
+                  </figure>
+                ))}
+              </div>
+            )}
           </div>
-          <aside className="detail-side card" aria-label={t.projects.stack}>
-            <ProjectCover icon={project.icon} />
+          <aside className="detail-side" aria-label={t.projects.stack}>
             <dl className="facts">
               {project.status && (
                 <div>
-                  <dt className="sr-only">Status</dt>
+                  <dt>{t.projects.statusLabel}</dt>
                   <dd><span className={`badge badge-${project.status}`}>{t.projects.status[project.status]}</span></dd>
                 </div>
               )}
               <div>
                 <dt>{t.projects.year}</dt>
-                <dd>{project.year}</dd>
+                <dd className="mono">{project.year}</dd>
               </div>
             </dl>
-            <h2 className="h3">{t.projects.stack}</h2>
-            <ul className="chips">
+            <h2 className="eyebrow">{t.projects.stack}</h2>
+            <ul className="tags">
               {project.stack.map((s) => (
-                <li key={s} className="chip" dir="ltr">{s}</li>
+                <li key={s} className="tag" dir="ltr">{s}</li>
               ))}
             </ul>
             <div className="stack-actions">
@@ -79,16 +86,16 @@ export function ProjectDetail() {
 
       <section className="section section-tint" aria-labelledby="others-title">
         <div className="container">
-          <header className="section-head">
-            <h2 id="others-title">{t.projects.otherProjects}</h2>
-          </header>
-          <div className="grid cards-grid">
-            {others.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
+          <SectionHead id="others-title" title={t.projects.otherProjects} />
+          <div className="rows">
+            {others.map((p, i) => (
+              <ProjectRow key={p.slug} project={p} index={i} />
             ))}
           </div>
-          <p className="center">
-            <Link className="btn btn-primary" to={to('/projects/')}>{t.projects.back}</Link>
+          <p className="section-foot">
+            <Link className="btn btn-primary" to={to('/projects/')}>
+              {t.projects.back}
+            </Link>
           </p>
         </div>
       </section>

@@ -12,7 +12,7 @@ import { DEFAULT_LANG } from './i18n/languages';
 /**
  * Routes. Every page exists under /he/, /en/ and /es/.
  * To add a page: add a <Route> here, its path in sitePaths() (src/seo/head.ts),
- * and its title/description in content/ui/*.ts.
+ * and its title/description in src/i18n/ui/*.ts.
  */
 export function App() {
   return (

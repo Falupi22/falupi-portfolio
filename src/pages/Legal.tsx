@@ -2,7 +2,7 @@ import { site } from '../config/site';
 import { useI18n } from '../i18n';
 import { PageHeader } from '../components/PageHeader';
 
-/** Privacy policy and accessibility statement share this layout; the text lives in content/ui/*.ts. */
+/** Privacy policy and accessibility statement share this layout; the text lives in src/i18n/ui/*.ts. */
 export function Legal({ kind }: { kind: 'privacy' | 'accessibility' }) {
   const { lang, t } = useI18n();
   const sections = t.legal[kind];

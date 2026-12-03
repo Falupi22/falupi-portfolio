@@ -1,0 +1,62 @@
+# Project page: /<lang>/projects/job-search-tracker/  (the folder name is the URL)
+# Field guide: content/README.md
+
+# Position in lists (1 = first). featured: true = also on the home page.
+order: 4
+featured: true
+# status: live | beta | archived | exercise  (delete the line for none)
+status: live
+year: 2026
+repo: https://github.com/Falupi22/job-search-blog-post
+live: https://job-search-blog-post.vercel.app
+# categories (for the filter): web | backend | desktop | fun
+categories:
+  - web
+stack:
+  - React
+  - TypeScript
+  - Vite
+  - MUI
+  - Tailwind CSS
+  - Firebase
+  - Recharts
+  - Markdown
+# Picture on the project list and page: put an image in THIS folder and write its
+# file name, e.g.  cover: cover.png   ('' = use the drawn icon below instead)
+cover: ''
+# Drawn icon used when there is no cover: bike, alert, calendar, chart, cloud, wifi, cube, puzzle
+icon: chart
+# Optional screenshots for the project page (files in THIS folder):
+#   - file: screen-1.png
+#     alt: { he: תיאור התמונה, en: What the image shows, es: Qué muestra la imagen }
+screenshots: []
+he:
+  title: מסע חיפוש העבודה
+  tagline: חיפוש העבודה שלי, מתועד באתר
+  summary: 'אתר שמתעד את מסע חיפוש העבודה שלי: פוסטים, נתונים וגרפים על התהליך. בנוי ב-React ו-TypeScript, עם Firebase, גרפים ב-Recharts ותמיכה מלאה בעברית ובכיווניות RTL.'
+  highlights:
+    - פוסטים שנכתבים ב-Markdown
+    - גרפים וסטטיסטיקות של התהליך ב-Recharts
+    - Firebase לנתונים
+    - תמיכה ב-RTL עם MUI ו-stylis-plugin-rtl
+    - באוויר ב-Vercel
+en:
+  title: Job Search Journey
+  tagline: My job search, tracked in a website
+  summary: 'A site that documents my job search: posts, numbers and charts about the process. Built with React and TypeScript, with Firebase, Recharts charts and full Hebrew right-to-left support.'
+  highlights:
+    - Posts written in Markdown
+    - Charts and statistics of the process with Recharts
+    - Firebase for data
+    - Right-to-left support with MUI and stylis-plugin-rtl
+    - Live on Vercel
+es:
+  title: Mi búsqueda de empleo
+  tagline: Mi búsqueda de trabajo, documentada en un sitio web
+  summary: 'Un sitio que documenta mi búsqueda de empleo: publicaciones, cifras y gráficos del proceso. Hecho con React y TypeScript, con Firebase, gráficos con Recharts y soporte completo de hebreo de derecha a izquierda.'
+  highlights:
+    - Publicaciones escritas en Markdown
+    - Gráficos y estadísticas del proceso con Recharts
+    - Firebase para los datos
+    - Soporte de derecha a izquierda con MUI y stylis-plugin-rtl
+    - En producción en Vercel

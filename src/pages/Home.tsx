@@ -1,61 +1,127 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { site } from '../config/site';
-import { projects } from '../content/projects';
+import { profile, projects } from '../content';
 import { useI18n } from '../i18n';
 import { Icon } from '../components/Icon';
-import { ProjectCard } from '../components/ProjectCard';
+import { ProjectRow } from '../components/ProjectRow';
 import { RotatingRoles } from '../components/RotatingRoles';
+import { SectionHead } from '../components/SectionHead';
+import { Ticker } from '../components/Ticker';
+
+/** Moves a soft light across the hero's blueprint grid with the pointer (decorative). */
+function useSpotlight() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
+    let frame = 0;
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    };
+    el.addEventListener('pointermove', onMove);
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener('pointermove', onMove);
+    };
+  }, []);
+  return ref;
+}
+
+/** Decorative "build log" in the hero: the slogan, told as a deploy. */
+function HeroTerminal() {
+  return (
+    <div className="terminal" aria-hidden="true" dir="ltr">
+      <div className="terminal-bar">
+        <span />
+        <span />
+        <span />
+      </div>
+      <pre className="terminal-body">
+        <span className="t-line">
+          <b>$</b> ship ./your-idea
+        </span>
+        <span className="t-line">
+          <i>✓</i> build <em>0.8s</em>
+        </span>
+        <span className="t-line">
+          <i>✓</i> tests <em>42/42</em>
+        </span>
+        <span className="t-line">
+          <i>✓</i> deploy <em>live</em>
+        </span>
+        <span className="t-line t-total">
+          your effort <em>0</em>
+          <span className="t-caret" />
+        </span>
+      </pre>
+    </div>
+  );
+}
 
 export function Home() {
-  const { t, to } = useI18n();
+  const { lang, t, to, name } = useI18n();
   const featured = projects.filter((p) => p.featured);
+  const heroRef = useSpotlight();
+  const slogan = profile.slogan[lang];
 
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-bg" aria-hidden="true">
-          <span className="blob blob-1" />
-          <span className="blob blob-2" />
-          <span className="blob blob-3" />
-          <span className="grid-overlay" />
-        </div>
+      <section className="hero" aria-labelledby="hero-title" ref={heroRef}>
+        <div className="hero-grid" aria-hidden="true" />
         <div className="container hero-inner">
-          <p className="hero-hello">{t.hero.hello}</p>
-          <h1 id="hero-title" className="hero-title">
-            {t.name}
+          <div className="hero-top">
+            <p className="hero-status">
+              <span className="dot" aria-hidden="true" />
+              {t.hero.status}
+            </p>
+            <p className="hero-byline">
+              <span className="hero-name">{name}</span>
+              <span aria-hidden="true"> / </span>
+              <RotatingRoles roles={profile.roles[lang]} label={t.hero.rolesLabel} />
+            </p>
+          </div>
+
+          <h1 id="hero-title" className="slogan">
+            {slogan.map((line, i) => (
+              <span key={line} className={`slogan-line${i === slogan.length - 1 ? ' slogan-mark' : ''}`}>
+                <span className="slogan-inner">{line}</span>{' '}
+              </span>
+            ))}
           </h1>
-          <p className="hero-roles">
-            <RotatingRoles roles={t.hero.roles} label={t.hero.rolesLabel} />
-          </p>
-          <p className="hero-intro">{t.hero.intro}</p>
-          <div className="hero-actions">
-            <Link className="btn btn-light" to={to('/projects/')}>
-              {t.hero.ctaProjects}
-              <Icon name="arrow" className="icon icon-sm flip-rtl" />
-            </Link>
-            <Link className="btn btn-outline-light" to={to('/contact/')}>
-              {t.hero.ctaContact}
-            </Link>
+
+          <div className="hero-bottom">
+            <div>
+              <p className="hero-intro">{profile.intro[lang]}</p>
+              <div className="hero-actions">
+                <Link className="btn btn-white" to={to('/projects/')}>
+                  {t.hero.ctaProjects}
+                  <Icon name="arrow" className="icon icon-sm flip-rtl" />
+                </Link>
+                <Link className="btn btn-outline-white" to={to('/contact/')}>
+                  {t.hero.ctaContact}
+                </Link>
+              </div>
+            </div>
+            <HeroTerminal />
           </div>
         </div>
-        <a href="#featured" className="scroll-cue">
-          <span className="sr-only">{t.hero.scroll}</span>
-          <span className="mouse" aria-hidden="true" />
-        </a>
+        <Ticker items={profile.ticker} />
       </section>
 
       <section id="featured" className="section" aria-labelledby="featured-title">
         <div className="container">
-          <header className="section-head reveal">
-            <h2 id="featured-title">{t.home.featuredTitle}</h2>
-            <p>{t.home.featuredIntro}</p>
-          </header>
-          <div className="grid cards-grid">
-            {featured.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
+          <SectionHead num="01" id="featured-title" title={t.home.featuredTitle} intro={t.home.featuredIntro} />
+          <div className="rows">
+            {featured.map((p, i) => (
+              <ProjectRow key={p.slug} project={p} index={i} />
             ))}
           </div>
-          <p className="center">
+          <p className="section-foot">
             <Link className="btn btn-primary" to={to('/projects/')}>
               {t.home.allProjects}
               <Icon name="arrow" className="icon icon-sm flip-rtl" />
@@ -66,16 +132,14 @@ export function Home() {
 
       <section className="section section-tint" aria-labelledby="skills-title">
         <div className="container">
-          <header className="section-head reveal">
-            <h2 id="skills-title">{t.home.skillsTitle}</h2>
-          </header>
-          <div className="grid skills-grid">
-            {t.home.skills.map((g) => (
-              <div key={g.title} className="card skill-card reveal">
-                <h3>{g.title}</h3>
-                <ul className="chips">
+          <SectionHead num="02" id="skills-title" title={t.home.skillsTitle} />
+          <div className="toolbox">
+            {profile.skills.map((g) => (
+              <div key={g.title.en} className="toolbox-group reveal">
+                <h3 className="eyebrow">{g.title[lang]}</h3>
+                <ul className="toolbox-list">
                   {g.items.map((s) => (
-                    <li key={s} className="chip" dir="ltr">
+                    <li key={s} dir="ltr">
                       {s}
                     </li>
                   ))}
@@ -87,44 +151,39 @@ export function Home() {
       </section>
 
       <section className="section" aria-labelledby="about-title">
-        <div className="container about">
-          <div className="about-photo reveal">
-            {site.photo ? (
-              <img src={site.photo} alt={t.name} width="320" height="320" loading="lazy" decoding="async" />
-            ) : (
-              <span className="initials" aria-hidden="true">
-                {site.initials}
-              </span>
-            )}
-          </div>
-          <div className="about-text reveal">
-            <h2 id="about-title">{t.home.aboutTitle}</h2>
-            {t.home.about.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+        <div className="container">
+          <SectionHead num="03" id="about-title" title={t.home.aboutTitle} />
+          <div className="about">
+            <div className="about-photo reveal">
+              {profile.photo ? (
+                <img src={profile.photo} alt={name} width="480" height="600" loading="lazy" decoding="async" />
+              ) : (
+                <span className="initials" aria-hidden="true">
+                  {profile.initials}
+                </span>
+              )}
+            </div>
+            <div className="about-text reveal">
+              {profile.about[lang].map((p, i) => (
+                <p key={p} className={i === 0 ? 'about-lead' : undefined}>
+                  {p}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="services-teaser-title">
-        <div className="container split reveal">
+      <section className="section band" aria-labelledby="services-teaser-title">
+        <div className="container band-inner reveal">
           <div>
+            <p className="eyebrow">04</p>
             <h2 id="services-teaser-title">{t.home.servicesTitle}</h2>
             <p>{t.home.servicesBody}</p>
           </div>
-          <Link className="btn btn-primary" to={to('/services/')}>
+          <Link className="btn btn-white" to={to('/services/')}>
             {t.home.servicesCta}
             <Icon name="arrow" className="icon icon-sm flip-rtl" />
-          </Link>
-        </div>
-      </section>
-
-      <section className="section cta-band" aria-labelledby="cta-title">
-        <div className="container center reveal">
-          <h2 id="cta-title">{t.home.contactTitle}</h2>
-          <p>{t.home.contactBody}</p>
-          <Link className="btn btn-light" to={to('/contact/')}>
-            {t.hero.ctaContact}
           </Link>
         </div>
       </section>

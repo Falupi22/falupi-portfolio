@@ -1,0 +1,67 @@
+# Project page: /<lang>/projects/bike-health/  (the folder name is the URL)
+# Field guide: content/README.md
+
+# Position in lists (1 = first). featured: true = also on the home page.
+order: 1
+featured: true
+# status: live | beta | archived | exercise  (delete the line for none)
+status: beta
+year: 2026
+repo: https://github.com/Falupi22/trek-strava
+live: https://trek-strava-ui-production.up.railway.app/
+# categories (for the filter): web | backend | desktop | fun
+categories:
+  - web
+  - backend
+stack:
+  - React 19
+  - TypeScript
+  - Vite
+  - Zustand
+  - TanStack Query
+  - Fastify
+  - Node.js 22
+  - PostgreSQL 16
+  - Prisma
+  - Docker
+  - Nginx
+  - Railway
+# Picture on the project list and page: put an image in THIS folder and write its
+# file name, e.g.  cover: cover.png   ('' = use the drawn icon below instead)
+cover: ''
+# Drawn icon used when there is no cover: bike, alert, calendar, chart, cloud, wifi, cube, puzzle
+icon: bike
+# Optional screenshots for the project page (files in THIS folder):
+#   - file: screen-1.png
+#     alt: { he: תיאור התמונה, en: What the image shows, es: Qué muestra la imagen }
+screenshots: []
+he:
+  title: CTC Bike Health
+  tagline: ניהול בריאות רכיבי האופניים, מבוסס Strava
+  summary: מערכת שמתחברת לחשבון Strava, מנתחת את נתוני הרכיבה וחוזה מתי רכיבי האופניים צריכים טיפול או החלפה. הבלאי מחושב לפי מרחק, טיפוס וירידה, וכל סוג רכיב משקלל אותם אחרת.
+  highlights:
+    - התחברות עם Strava ב-OAuth, וטוקנים מוצפנים ב-AES-256-GCM
+    - 'חישוב בלאי ל-6 סוגי רכיבים: שרשרת, קראנק, מעביר אחורי, רפידות בלמים ומיסבים'
+    - סנכרון אוטומטי עם Webhooks ומשימות מתוזמנות (Cron)
+    - מונו-ריפו עם חבילה משותפת לטיפוסים ולנוסחת הבלאי
+    - ניתוק מוחק את כל נתוני המשתמש (Cascade delete)
+en:
+  title: CTC Bike Health
+  tagline: Bike component health, powered by Strava
+  summary: Connects to your Strava account, analyzes your riding data and predicts when bike components need maintenance or replacement. Wear is based on distance, climbing and descending, and each component type weighs them differently.
+  highlights:
+    - Strava OAuth sign-in, with tokens encrypted using AES-256-GCM
+    - 'Wear model for 6 component types: chain, crankset, rear derailleur, brake pads and bearings'
+    - Automatic sync through webhooks and scheduled (cron) jobs
+    - Monorepo with a shared package for types and the wear formula
+    - Disconnecting deletes all of the user’s data (cascade delete)
+es:
+  title: CTC Bike Health
+  tagline: La salud de los componentes de tu bici, con Strava
+  summary: Se conecta a tu cuenta de Strava, analiza tus datos de ciclismo y predice cuándo los componentes de la bicicleta necesitan mantenimiento o reemplazo. El desgaste se calcula según distancia, ascenso y descenso, y cada tipo de componente los pondera de forma distinta.
+  highlights:
+    - Inicio de sesión con Strava (OAuth) y tokens cifrados con AES-256-GCM
+    - 'Modelo de desgaste para 6 tipos de componentes: cadena, bielas, cambio trasero, pastillas de freno y rodamientos'
+    - Sincronización automática con webhooks y tareas programadas (cron)
+    - Monorepo con un paquete compartido de tipos y la fórmula de desgaste
+    - Al desconectarse se borran todos los datos del usuario (borrado en cascada)

@@ -1,0 +1,65 @@
+# Project page: /<lang>/projects/trekanic/  (the folder name is the URL)
+# Field guide: content/README.md
+
+# Position in lists (1 = first). featured: true = also on the home page.
+order: 3
+featured: true
+# status: live | beta | archived | exercise  (delete the line for none)
+status: archived
+year: 2025
+repo: https://github.com/Falupi22/trekanic
+# categories (for the filter): web | backend | desktop | fun
+categories:
+  - web
+  - backend
+stack:
+  - TypeScript
+  - React
+  - Chakra UI
+  - Zustand
+  - Node.js
+  - Express
+  - MongoDB
+  - Mongoose
+  - Passport
+  - Socket.IO
+  - Nodemailer
+# Picture on the project list and page: put an image in THIS folder and write its
+# file name, e.g.  cover: cover.png   ('' = use the drawn icon below instead)
+cover: ''
+# Drawn icon used when there is no cover: bike, alert, calendar, chart, cloud, wifi, cube, puzzle
+icon: calendar
+# Optional screenshots for the project page (files in THIS folder):
+#   - file: screen-1.png
+#     alt: { he: תיאור התמונה, en: What the image shows, es: Qué muestra la imagen }
+screenshots: []
+he:
+  title: Trekanic
+  tagline: זימון תורים למעבדת אופניים
+  summary: פלטפורמה שבה לקוחות של מעבדת אופניים קובעים, משנים ומבטלים תורים מכל מכשיר. למנהל יש לוח זמנים מלא, וכל שינוי שלו שולח ללקוח מייל אוטומטי. הפרויקט בארכיון כרגע.
+  highlights:
+    - קביעה, עריכה וביטול של תורים בממשק מותאם לנייד
+    - לוח תורים למנהל, עם עריכה ומחיקה
+    - מיילים אוטומטיים ללקוח על כל שינוי או ביטול
+    - כניסה ללקוחות מורשים בלבד, עם Passport ו-Sessions
+    - מונו-ריפו של לקוח ושרת ב-TypeScript
+en:
+  title: Trekanic
+  tagline: Appointment scheduling for a bike workshop
+  summary: A platform where a bike workshop’s clients book, change and cancel appointments from any device. The admin gets a full scheduler, and every change they make emails the client automatically. The project is currently archived.
+  highlights:
+    - Book, edit and cancel appointments in a mobile-friendly UI
+    - Admin scheduler with edit and delete
+    - Automatic emails to the client on every change or cancellation
+    - Access for verified clients only, with Passport and sessions
+    - TypeScript monorepo with client and server packages
+es:
+  title: Trekanic
+  tagline: Agenda de citas para un taller de bicicletas
+  summary: Una plataforma donde los clientes de un taller de bicicletas reservan, modifican y cancelan citas desde cualquier dispositivo. El administrador tiene una agenda completa y cada cambio que hace envía un correo automático al cliente. Actualmente el proyecto está archivado.
+  highlights:
+    - Reservar, editar y cancelar citas en una interfaz adaptada al móvil
+    - Agenda de administración con edición y borrado
+    - Correos automáticos al cliente ante cada cambio o cancelación
+    - Acceso solo para clientes verificados, con Passport y sesiones
+    - Monorepo en TypeScript con paquetes de cliente y servidor

@@ -1,4 +1,7 @@
 import '@fontsource-variable/heebo';
+import '@fontsource-variable/frank-ruhl-libre';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import './styles/global.css';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';

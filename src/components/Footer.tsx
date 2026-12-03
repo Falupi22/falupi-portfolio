@@ -1,23 +1,28 @@
 import { Link } from 'react-router-dom';
+import { profile } from '../content';
 import { site } from '../config/site';
 import { useI18n } from '../i18n';
 import { ExternalLink } from './ExternalLink';
 import { Icon } from './Icon';
 
 export function Footer() {
-  const { t, to } = useI18n();
+  const { lang, t, to, name } = useI18n();
   return (
     <footer className="site-footer">
-      <div className="wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
-          <path d="M0 40c240 40 480 40 720 0s480-40 720 0v40H0Z" fill="currentColor" />
-        </svg>
-      </div>
-      <div className="footer-inner">
-        <div className="container footer-grid">
+      <div className="container">
+        <div className="footer-cta">
+          <p className="footer-cta-title">{t.home.contactTitle}</p>
+          <Link className="footer-big-link" to={to('/contact/')}>
+            {t.hero.ctaContact}
+            <Icon name="arrowUpRight" className="icon flip-rtl" />
+          </Link>
+          <p className="footer-cta-body">{t.home.contactBody}</p>
+        </div>
+
+        <div className="footer-grid">
           <div>
-            <p className="footer-brand">{t.name}</p>
-            <p>{t.footer.tagline}</p>
+            <p className="footer-brand">{name}</p>
+            <p className="footer-slogan">{profile.slogan[lang].join(' ')}</p>
             <p className="footer-social">
               <ExternalLink href={site.github}>
                 <Icon name="github" className="icon icon-sm" /> GitHub
@@ -43,9 +48,9 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <div className="container footer-bottom">
+        <div className="footer-bottom">
           <p>
-            © {new Date().getFullYear()} {t.name}. {t.footer.rights}
+            © {new Date().getFullYear()} {name}. {t.footer.rights}
           </p>
           <a href="#top">{t.footer.top}</a>
         </div>

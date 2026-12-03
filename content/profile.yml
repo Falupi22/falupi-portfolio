@@ -1,0 +1,66 @@
+# ─────────────────────────────────────────────────────────────
+#  PROFILE: who you are. Shown on the home page, header and footer.
+#  Every text has a Hebrew (he), English (en) and Spanish (es) version.
+#  Tip: if a line contains a colon ( : ), wrap the whole text in quotes.
+#  Full guide: content/README.md
+# ─────────────────────────────────────────────────────────────
+
+name:
+  he: טל פרומקין
+  en: Tal Frumkin
+  es: Tal Frumkin
+
+# Shown in the logo and instead of a photo.
+initials: TF
+
+# Your photo for the "About" section: put the file in content/images/ and
+# write its file name here, e.g.  photo: me.jpg   (leave '' to show initials)
+photo: ''
+
+links:
+  github: https://github.com/Falupi22
+  linkedin: ''   # full URL, or '' to hide
+
+# The big headline on the home page. Each item is one line on screen.
+slogan:
+  he: [מהיר., פשוט., אפס התעסקות.]
+  en: [Fast., Simple., Zero engagement.]
+  es: [Rápido., Simple., Cero complicaciones.]
+
+# The small line under the headline cycles through these.
+roles:
+  he: [מפתח Full-Stack, בונה מערכות Backend, קופירייטר, משורר]
+  en: [Full-stack developer, Backend builder, Copywriter, Poet]
+  es: [Desarrollador full-stack, Constructor de back ends, Copywriter, Poeta]
+
+# PERSONALIZE: one or two sentences under the headline.
+intro:
+  he: אתם מביאים את הרעיון, אני מביא אותו לאוויר. אתרים, מערכות צד שרת ואוטומציות ב-TypeScript, Node.js, React ו-Python, וגם הטקסטים שמסביב.
+  en: You bring the idea, I take it to production. Websites, back-end systems and automations in TypeScript, Node.js, React and Python, plus the words around them.
+  es: Tú traes la idea, yo la llevo a producción. Sitios web, sistemas de back end y automatizaciones con TypeScript, Node.js, React y Python, y también los textos que los acompañan.
+
+# PERSONALIZE: the "About me" section. Each item is one paragraph.
+about:
+  he:
+    - 'אני מפתח Full-Stack שאוהב לקחת רעיון ולהביא אותו עד לאוויר: מהארכיטקטורה ומסד הנתונים, דרך ה-API ועד ממשק שנעים להשתמש בו.'
+    - הרבה מהפרויקטים שלי נולדו מתחביבים, כמו אופניים, משחקים או חיפוש עבודה, והפכו למערכות של ממש. לצד הקוד אני כותב שירה וטקסטים, ומאמין שמילים טובות חשובות בדיוק כמו קוד טוב.
+  en:
+    - 'I’m a full-stack developer who likes taking an idea all the way to production: from the architecture and the database, through the API, to an interface that is a pleasure to use.'
+    - Many of my projects started as hobbies, like cycling, games or a job search, and grew into real systems. Alongside code I write poetry and copy, and I believe good words matter just as much as good code.
+  es:
+    - 'Soy desarrollador full-stack y me gusta llevar una idea hasta producción: desde la arquitectura y la base de datos, pasando por la API, hasta una interfaz agradable de usar.'
+    - Muchos de mis proyectos nacieron de aficiones, como el ciclismo, los juegos o una búsqueda de empleo, y se convirtieron en sistemas reales. Además del código escribo poesía y textos, y creo que las buenas palabras importan tanto como el buen código.
+
+# The "Toolbox" section. Tool names are not translated.
+skills:
+  - title: { he: Frontend, en: Frontend, es: Frontend }
+    items: [React, TypeScript, Vite, Zustand, TanStack Query, MUI, Chakra UI, Tailwind CSS]
+  - title: { he: Backend, en: Backend, es: Backend }
+    items: [Node.js, Fastify, Express, Socket.IO, Python, Java, C#]
+  - title: { he: נתונים והודעות, en: Data & messaging, es: Datos y mensajería }
+    items: [PostgreSQL, Prisma, MongoDB, Redis, RabbitMQ, Firebase]
+  - title: { he: ענן ו-DevOps, en: Cloud & DevOps, es: Nube y DevOps }
+    items: [Docker, Kubernetes, Skaffold, AWS Lambda, Kinesis, Railway]
+
+# Words that scroll across the strip under the headline.
+ticker: [TypeScript, React, Node.js, Python, PostgreSQL, Docker, Kubernetes, Redis, RabbitMQ, AWS, Railway, Copywriting, Poetry]

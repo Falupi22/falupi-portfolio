@@ -1,9 +1,9 @@
 /**
  * POST /api/contact: the contact form endpoint.
  *
- * Runs as a Vercel Function (Web-standard Request/Response). The same handler
- * is mounted by the Vite dev server (see vite.config.ts), so `npm run dev`
- * exercises exactly this code.
+ * A Web-standard Request -> Response handler. In production it is mounted by
+ * server/index.ts (Railway); during `npm run dev` the Vite dev server mounts the
+ * same file (see vite.config.ts), so local testing exercises exactly this code.
  *
  * Nothing is stored: the message is validated and forwarded by email through
  * Resend (https://resend.com). Settings come from environment variables:
@@ -20,8 +20,8 @@ const RATE_WINDOW_MS = 60 * 60 * 1000; // ...per IP per hour (per function insta
 const LIMITS = { name: 100, email: 200, subject: 150, message: 5000 } as const;
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 
-// Best-effort, in-memory limiter. Serverless instances are short-lived, so this
-// only blunts bursts; see README for a durable option (Upstash/Vercel KV).
+// In-memory limiter. The server is one long-running process, so this holds
+// across requests (it resets on redeploy, which is fine for a contact form).
 const hits = new Map<string, number[]>();
 
 function rateLimited(ip: string, now: number): boolean {
@@ -86,7 +86,11 @@ export async function POST(request: Request): Promise<Response> {
     return json(200, { ok: true });
   }
 
-  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
+  // Railway's edge sets X-Real-IP; the last X-Forwarded-For hop is the one our proxy added.
+  const ip =
+    request.headers.get('x-real-ip')?.trim() ||
+    (request.headers.get('x-forwarded-for') ?? '').split(',').pop()?.trim() ||
+    'unknown';
   if (rateLimited(ip, Date.now())) return json(429, { ok: false, error: 'rate_limited' });
 
   const name = clean(data.name, LIMITS.name);
@@ -114,7 +118,7 @@ export async function POST(request: Request): Promise<Response> {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO;
   if (!apiKey || !to) {
-    if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+    if (process.env.NODE_ENV !== 'production') {
       console.info('\n[contact] RESEND_API_KEY/CONTACT_TO not set; message not emailed:\n' + text + '\n');
       return json(200, { ok: true, dev: true });
     }

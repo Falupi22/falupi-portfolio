@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { profile } from '../content';
 import { useI18n } from '../i18n';
 import { Icon } from './Icon';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 export function Header() {
-  const { t, to } = useI18n();
+  const { t, to, name } = useI18n();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -38,9 +39,9 @@ export function Header() {
       <div className="container header-inner">
         <Link to={to('/')} className="brand">
           <span className="brand-mark" aria-hidden="true">
-            TF
+            {profile.initials}
           </span>
-          <span className="brand-name">{t.name}</span>
+          <span className="brand-name">{name}</span>
         </Link>
 
         <button
@@ -57,9 +58,12 @@ export function Header() {
         <div className={`nav-wrap${open ? ' is-open' : ''}`}>
           <nav id="main-nav" aria-label={t.nav.main}>
             <ul className="nav-list">
-              {links.map((l) => (
+              {links.map((l, i) => (
                 <li key={l.path}>
                   <NavLink to={to(l.path)} end={l.end} className="nav-link">
+                    <span className="nav-num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
                     {l.label}
                   </NavLink>
                 </li>

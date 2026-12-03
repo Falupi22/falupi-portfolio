@@ -2,35 +2,34 @@ import type { Dict } from './he';
 
 /** English interface text. Must have the same keys as he.ts. */
 const en: Dict = {
-  name: 'Tal Frumkin',
   meta: {
-    siteName: 'Tal Frumkin | Full-Stack Developer & Writer',
+    siteName: '{name} | Full-Stack Developer & Writer',
     home: {
-      title: 'Tal Frumkin | Full-Stack Developer, Copywriter & Poet',
+      title: '{name} | Full-Stack Developer, Copywriter & Poet',
       description:
-        'Tal Frumkin, full-stack developer in TypeScript, Node.js, React and Python. Selected projects, plus development, copywriting and creative writing services.',
+        '{name}, full-stack developer in TypeScript, Node.js, React and Python. Selected projects, plus development, copywriting and creative writing services.',
     },
     projects: {
-      title: 'Projects | Tal Frumkin',
-      description: 'Projects by Tal Frumkin: web apps, microservices, cloud functions, desktop apps and plugins, all open source on GitHub.',
+      title: 'Projects | {name}',
+      description: 'Projects by {name}: web apps, microservices, cloud functions, desktop apps and plugins, all open source on GitHub.',
     },
     services: {
-      title: 'Services: Development, Copywriting & Poetry | Tal Frumkin',
+      title: 'Services: Development, Copywriting & Poetry | {name}',
       description: 'Web development, copywriting in Hebrew and English, and custom poems for events and brands. Samples and contact.',
     },
     contact: {
-      title: 'Contact | Tal Frumkin',
+      title: 'Contact | {name}',
       description: 'Want to work together on a development project, some copy or a poem? Leave a message and I will get back to you.',
     },
     privacy: {
-      title: 'Privacy Policy | Tal Frumkin',
+      title: 'Privacy Policy | {name}',
       description: 'What information this site collects, why, how it is kept, and your rights.',
     },
     accessibility: {
-      title: 'Accessibility Statement | Tal Frumkin',
+      title: 'Accessibility Statement | {name}',
       description: 'The accessibility statement of this site: what was done to meet Israeli Standard 5568 and WCAG 2.1 level AA, and how to reach me.',
     },
-    notFound: { title: 'Page not found | Tal Frumkin', description: 'The page you were looking for does not exist.' },
+    notFound: { title: 'Page not found | {name}', description: 'The page you were looking for does not exist.' },
   },
   nav: {
     home: 'Home',
@@ -48,11 +47,11 @@ const en: Dict = {
   hero: {
     hello: 'Hi, I’m',
     rolesLabel: 'What I do',
-    roles: ['Full-stack developer', 'Backend builder', 'Copywriter', 'Poet'],
-    intro:
-      'I build web apps, back-end systems and small tools that solve real problems, in TypeScript, Node.js, React and Python. And when the code rests, I write.',
     ctaProjects: 'See my projects',
     ctaContact: 'Let’s talk',
+    status: 'Available for new projects',
+    tickerPause: 'Pause the moving text',
+    tickerPlay: 'Play the moving text',
     scroll: 'Scroll down',
   },
   home: {
@@ -60,17 +59,7 @@ const en: Dict = {
     featuredIntro: 'A selection of my biggest work: complete end-to-end systems, cloud services and a few projects just for fun.',
     allProjects: 'All projects',
     skillsTitle: 'Toolbox',
-    skills: [
-      { title: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Zustand', 'TanStack Query', 'MUI', 'Chakra UI', 'Tailwind CSS'] },
-      { title: 'Backend', items: ['Node.js', 'Fastify', 'Express', 'Socket.IO', 'Python', 'Java', 'C#'] },
-      { title: 'Data & messaging', items: ['PostgreSQL', 'Prisma', 'MongoDB', 'Redis', 'RabbitMQ', 'Firebase'] },
-      { title: 'Cloud & DevOps', items: ['Docker', 'Kubernetes', 'Skaffold', 'AWS Lambda', 'Kinesis', 'Vercel', 'Railway'] },
-    ],
     aboutTitle: 'About me',
-    about: [
-      'I’m a full-stack developer who likes taking an idea all the way to production: from the architecture and the database, through the API, to an interface that is a pleasure to use.',
-      'Many of my projects started as hobbies, like cycling, games or a job search, and grew into real systems. Alongside code I write poetry and copy, and I believe good words matter just as much as good code.',
-    ],
     servicesTitle: 'Not only code',
     servicesBody: 'Beyond development I write: copy for websites and brands, and custom poems for the moments when saying the right thing matters.',
     servicesCta: 'See services',
@@ -89,6 +78,7 @@ const en: Dict = {
     live: 'Live site',
     stack: 'Tech stack',
     highlights: 'Highlights',
+    statusLabel: 'Status',
     status: { live: 'Live', beta: 'Beta', archived: 'Archived', exercise: 'Take-home exercise' },
     moreTitle: 'More on GitHub',
     moreIntro: 'Smaller repositories, games and exercises.',
@@ -100,26 +90,6 @@ const en: Dict = {
   services: {
     title: 'Services',
     intro: 'Code and words. You can hire me for any of these on its own, or combine them, for example a new website together with its copy.',
-    items: [
-      {
-        id: 'dev',
-        title: 'Web & software development',
-        body: 'End-to-end websites and web apps, APIs, automations and integrations between systems.',
-        points: ['React and TypeScript apps', 'Back ends in Node.js and Python', 'Databases, queues and the cloud', 'Fast, accessible, SEO-friendly websites'],
-      },
-      {
-        id: 'copy',
-        title: 'Copywriting',
-        body: 'Copy that people actually read: for websites, landing pages, products and social media.',
-        points: ['Website and landing page copy', '“About” pages and brand stories', 'Product descriptions and microcopy', 'Hebrew and English'],
-      },
-      {
-        id: 'poetry',
-        title: 'Poetry & creative writing',
-        body: 'A personal poem for an event, a toast that doesn’t sound like every other toast, or copy with a soul for a brand.',
-        points: ['Custom poems for weddings, birthdays and events', 'Song lyrics and spoken word', 'Creative copy for brands', 'Editing and polishing existing texts'],
-      },
-    ],
     poetryTitle: 'From the notebook',
     poetryIntro: 'A few samples of my writing.',
     placeholder: 'Sample text, to be replaced with a real poem',
@@ -194,7 +164,7 @@ const en: Dict = {
         h: 'What is collected',
         p: [
           'Contact form: your name, email, subject and message, only if you choose to send them. Giving this information is voluntary, but without it I cannot reply.',
-          'Technical data: the hosting provider (Vercel) temporarily logs basic access data, such as IP address, browser type and time of visit, for security and operations.',
+          'Technical data: the hosting provider (Railway) temporarily logs basic access data, such as IP address, browser type and time of visit, for security and operations.',
           'The site uses no cookies, no analytics and no advertising pixels. Your accessibility and language preferences are kept only in your browser (localStorage) and are never sent to me.',
         ],
       },
@@ -206,7 +176,7 @@ const en: Dict = {
         h: 'Where it is kept',
         p: [
           'Messages from the form are not stored in a database on this site. They are forwarded to my inbox through the Resend email service and kept there like any email.',
-          'The service providers (Vercel and Resend) also operate outside Israel, including in the United States, and are bound to protect the information under their terms of service.',
+          'The service providers (Railway and Resend) also operate outside Israel, including in the United States, and are bound to protect the information under their terms of service.',
           'Messages are kept as long as needed to handle them, and deleted on request.',
         ],
       },

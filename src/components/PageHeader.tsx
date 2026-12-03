@@ -1,16 +1,18 @@
 import type { ReactNode } from 'react';
 
-/** The blue band at the top of inner pages, holding the page's single <h1>. */
+/** The top of inner pages: a blueprint grid with the page's single <h1>. */
 export function PageHeader({ title, intro, children }: { title: string; intro?: string; children?: ReactNode }) {
   return (
     <div className="page-header">
-      <div className="hero-bg" aria-hidden="true">
-        <span className="blob blob-1" />
-        <span className="blob blob-2" />
-      </div>
-      <div className="container">
+      <div className="page-grid" aria-hidden="true" />
+      <div className="container page-header-inner">
         {children}
-        <h1>{title}</h1>
+        <h1>
+          {title}
+          <span className="accent-dot" aria-hidden="true">
+            .
+          </span>
+        </h1>
         {intro && <p className="lead">{intro}</p>}
       </div>
     </div>
