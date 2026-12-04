@@ -2,7 +2,7 @@
 # Field guide: content/README.md
 
 # Position in lists (1 = first). featured: true = also on the home page.
-order: 3
+order: 5
 featured: true
 year: 2024
 repo: https://github.com/Falupi22/wi-bye
