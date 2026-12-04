@@ -5,7 +5,7 @@
 order: 2
 featured: true
 # status: live | beta | archived | exercise  (delete the line for none)
-status: live
+status: archived
 year: 2026
 repo: https://github.com/Falupi22/job-search-blog-post
 live: https://job-search-blog-post.vercel.app
@@ -33,21 +33,21 @@ screenshots:
     alt: { he: "גרפי \"מי מגייס\" במצב כהה: בועות לפי תחום, מפת שטחים לפי עיר וריבועים לפי סוג חברה", en: "The \"Who is hiring\" charts in dark mode: bubbles by field, a treemap by city and squares by company type" }
 he:
   title: מסע חיפוש העבודה
-  tagline: חיפוש העבודה שלי, מתועד באתר
-  summary: 'אתר שמתעד את מסע חיפוש העבודה שלי: פוסטים, נתונים וגרפים על התהליך. בנוי ב-React ו-TypeScript, עם Firebase, גרפים ב-Recharts ותמיכה מלאה בעברית ובכיווניות RTL.'
+  tagline: חיפוש העבודה שלי, מתועד באתר (לא מתעדכן)
+  summary: 'הפרויקט כבר לא רלוונטי ולא מתעדכן יותר. אתר שתיעד את מסע חיפוש העבודה שלי: פוסטים, נתונים וגרפים על התהליך. בנוי ב-React ו-TypeScript, עם Firebase, גרפים ב-Recharts ותמיכה מלאה בעברית ובכיווניות RTL.'
   highlights:
     - פוסטים שנכתבים ב-Markdown
     - גרפים וסטטיסטיקות של התהליך ב-Recharts
     - Firebase לנתונים
     - תמיכה ב-RTL עם MUI ו-stylis-plugin-rtl
-    - באוויר ב-Vercel
+    - עדיין באוויר ב-Vercel, אבל לא מתעדכן
 en:
   title: Job Search Journey
-  tagline: My job search, tracked in a website
-  summary: 'A site that documents my job search: posts, numbers and charts about the process. Built with React and TypeScript, with Firebase, Recharts charts and full Hebrew right-to-left support.'
+  tagline: My job search, tracked in a website (no longer updated)
+  summary: 'This project is obsolete and no longer updated. A site that documented my job search: posts, numbers and charts about the process. Built with React and TypeScript, with Firebase, Recharts charts and full Hebrew right-to-left support.'
   highlights:
     - Posts written in Markdown
     - Charts and statistics of the process with Recharts
     - Firebase for data
     - Right-to-left support with MUI and stylis-plugin-rtl
-    - Live on Vercel
+    - Still online on Vercel, but no longer updated
