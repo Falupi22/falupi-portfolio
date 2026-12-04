@@ -33,7 +33,7 @@ icon: bike
 #     alt: { he: תיאור התמונה, en: What the image shows }
 screenshots: []
 he:
-  title: CTC Bike Health
+  title: Bike Health Tracker
   tagline: ניהול בריאות רכיבי האופניים, מבוסס Strava
   summary: מערכת שמתחברת לחשבון Strava, מנתחת את נתוני הרכיבה וחוזה מתי רכיבי האופניים צריכים טיפול או החלפה. הבלאי מחושב לפי מרחק, טיפוס וירידה, וכל סוג רכיב משקלל אותם אחרת.
   highlights:
@@ -43,7 +43,7 @@ he:
     - מונו-ריפו עם חבילה משותפת לטיפוסים ולנוסחת הבלאי
     - ניתוק מוחק את כל נתוני המשתמש (Cascade delete)
 en:
-  title: CTC Bike Health
+  title: Bike Health Tracker
   tagline: Bike component health, powered by Strava
   summary: Connects to your Strava account, analyzes your riding data and predicts when bike components need maintenance or replacement. Wear is based on distance, climbing and descending, and each component type weighs them differently.
   highlights:
