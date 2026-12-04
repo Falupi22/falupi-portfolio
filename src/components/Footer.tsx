@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { profile } from '../content';
+import { openConsentSettings } from '../analytics';
 import { site } from '../config/site';
 import { useI18n } from '../i18n';
 import { ExternalLink } from './ExternalLink';
@@ -45,6 +46,13 @@ export function Footer() {
             <ul className="footer-links">
               <li><Link to={to('/privacy/')}>{t.footer.privacy}</Link></li>
               <li><Link to={to('/accessibility/')}>{t.footer.accessibility}</Link></li>
+              {site.gtmId && (
+                <li>
+                  <button type="button" className="footer-link-button" onClick={openConsentSettings}>
+                    {t.consent.settings}
+                  </button>
+                </li>
+              )}
             </ul>
           </nav>
         </div>

@@ -121,13 +121,13 @@ The look is meant to avoid the usual "rounded cards + gradient blobs" template:
 
 ### Security
 
-- A strict CSP (`script-src 'self'; style-src 'self'`) with no inline scripts or styles. `check:seo` fails the build if a `style=""` attribute appears.
+- A strict CSP (`script-src 'self'` plus Google Tag Manager; `style-src 'self'`) with no inline scripts or styles. `check:seo` fails the build if a `style=""` attribute appears.
 - On the contact endpoint:
   - a same-origin check, JSON only and a body of at most 16 KB
   - a honeypot field, and submissions made in under 2.5 s are dropped
   - a per-IP rate limit (5 per hour)
   - Unicode normalization, control and bidi characters stripped, and server-side validation
-- No cookies, no analytics, and no secrets in the client.
+- No secrets in the client. Analytics (Google Tag Manager + GA4, container in `src/config/site.ts`, override with `VITE_GTM_ID`, or `off` to disable) loads only after the visitor accepts the cookie banner; before that no request goes to Google. The CSP allows only the Google Tag Manager and Google Analytics domains. Custom HTML tags in GTM will be blocked by the CSP; use only the built-in Google tag / GA4 tags.
 
 > The rate limiter is kept in memory. On Railway the server is one long-running process, so the limit holds between requests and resets on redeploy. If spam ever becomes a problem, add Cloudflare Turnstile.
 

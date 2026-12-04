@@ -5,6 +5,7 @@ import { useI18n } from '../i18n';
 import { applyHead, getHead } from '../seo/head';
 import { NotFound } from '../pages/NotFound';
 import { A11yPanel } from './A11yPanel';
+import { ConsentBanner } from './ConsentBanner';
 import { Footer } from './Footer';
 import { Header } from './Header';
 
@@ -66,6 +67,7 @@ export function Layout() {
       </main>
       <Footer />
       <A11yPanel />
+      <ConsentBanner />
     </>
   );
 }

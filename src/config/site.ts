@@ -19,6 +19,8 @@ export const site = {
   initials: profile.initials,
   /** ISO country code for structured data. */
   country: 'IL',
+  /** Google Tag Manager container (public). Override with VITE_GTM_ID; set it to "off" to disable analytics. */
+  gtmId: ((import.meta.env.VITE_GTM_ID as string | undefined) || 'GTM-MTVWKBLP').replace(/^off$/i, ''),
   /** Date the accessibility statement and privacy policy were last reviewed (YYYY-MM-DD). */
-  policiesUpdated: '2026-12-03',
+  policiesUpdated: '2026-12-04',
 } as const;

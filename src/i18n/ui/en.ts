@@ -151,6 +151,14 @@ const en: Dict = {
     top: 'Back to top',
     legal: 'Legal',
   },
+  consent: {
+    title: 'Cookies and statistics',
+    text: 'I would like to use Google Analytics to see how many people visit the site and which pages they read. It only runs if you agree, and you can change your choice any time with “Cookie settings” at the bottom of the page.',
+    policy: 'Read the privacy policy',
+    accept: 'Accept',
+    decline: 'No, thanks',
+    settings: 'Cookie settings',
+  },
   notFound: { title: 'Page not found', body: 'The link may be broken, or the page may have moved.', home: 'Go to the home page' },
   unauthorized: { title: 'Unauthorized', body: 'You do not have permission to view this page.', home: 'Go to the home page' },
   legal: {
@@ -168,7 +176,16 @@ const en: Dict = {
         p: [
           'Contact form: your name, email, subject and message, only if you choose to send them. Giving this information is voluntary, but without it I cannot reply.',
           'Technical data: the hosting provider (Railway) temporarily logs basic access data, such as IP address, browser type and time of visit, for security and operations.',
-          'The site uses no cookies, no analytics and no advertising pixels. Your accessibility and language preferences are kept only in your browser (localStorage) and are never sent to me.',
+          'Usage statistics: only if you accept in the cookie banner, the site loads Google Tag Manager and Google Analytics. See “Cookies and statistics” below.',
+          'Your accessibility, language and cookie choices are kept only in your browser (localStorage) and are never sent to me. The site uses no advertising pixels.',
+        ],
+      },
+      {
+        h: 'Cookies and statistics',
+        p: [
+          'If you accept, Google Analytics sets cookies (_ga and _ga_*) that last up to two years and collects usage data: which pages you viewed, where you came from, your device and browser type, and an approximate location (country and city). Google does not store the IP addresses of visitors from the EU. I use this data only to understand how many people visit and what interests them, not for advertising.',
+          'The data is processed by Google (Google Ireland and Google LLC), also outside Israel, including in the United States, under Google’s data processing terms.',
+          'If you decline, no Google script is loaded and no cookie is set. You can withdraw consent any time with “Cookie settings” at the bottom of the page, and the cookies are deleted.',
         ],
       },
       {

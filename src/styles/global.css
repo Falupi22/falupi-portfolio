@@ -1708,6 +1708,18 @@ input[type='checkbox'] {
   display: inline-block;
   padding: 6px 0;
 }
+.footer-link-button {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-link-button:hover {
+  color: var(--blue-soft);
+}
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -1844,6 +1856,44 @@ input[type='checkbox'] {
 }
 
 /* Accessibility settings (classes on <html>, set by the menu) */
+/* ---------- Cookie banner ---------- */
+/* Bottom corner opposite the accessibility button, so both stay reachable. */
+.consent {
+  position: fixed;
+  bottom: 20px;
+  inset-inline-end: 20px;
+  z-index: 190;
+  width: min(420px, calc(100vw - 40px));
+  padding: 20px 22px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--blue);
+}
+.consent-title {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+.consent-text {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  /* Full width, above the accessibility button. */
+  .consent {
+    bottom: 76px;
+    inset-inline: 14px;
+    width: auto;
+    padding: 16px;
+  }
+}
+
 html.a11y-scale-1 {
   font-size: 112.5%;
 }
@@ -1915,6 +1965,7 @@ html.a11y-contrast .band .btn {
   border-color: #ff0 !important;
 }
 html.a11y-contrast .site-footer a,
+html.a11y-contrast .footer-link-button,
 html.a11y-contrast .contact-side a {
   color: #ff0 !important;
 }
@@ -2169,6 +2220,7 @@ html.a11y-no-motion .t-line {
 @media print {
   .site-header,
   .a11y,
+  .consent,
   .hero-grid,
   .page-grid,
   .ticker,
