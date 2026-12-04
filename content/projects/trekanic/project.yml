@@ -2,7 +2,7 @@
 # Field guide: content/README.md
 
 # Position in lists (1 = first). featured: true = also on the home page.
-order: 5
+order: 7
 featured: true
 # status: live | beta | archived | exercise  (delete the line for none)
 status: archived

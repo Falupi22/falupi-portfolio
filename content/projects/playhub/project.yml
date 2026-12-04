@@ -2,10 +2,13 @@
 # Field guide: content/README.md
 
 # Position in lists (1 = first). featured: true = also on the home page.
-order: 7
+order: 4
 featured: true
+# status: live | beta | archived | exercise  (delete the line for none)
+status: beta
 year: 2026
 repo: https://github.com/Falupi22/playhub
+live: https://playhub-tf.up.railway.app/
 # categories (for the filter): web | backend | desktop | fun
 categories:
   - web
