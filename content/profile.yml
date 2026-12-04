@@ -36,9 +36,11 @@ about:
   he:
     - 'אני מפתח Full-Stack שאוהב לקחת רעיון ולהביא אותו עד לאוויר: מהארכיטקטורה ומסד הנתונים, דרך ה-API ועד ממשק שנעים להשתמש בו.'
     - הרבה מהפרויקטים שלי נולדו מתחביבים, כמו אופניים, משחקים או חיפוש עבודה, והפכו למערכות של ממש.
+    - מחוץ לקוד אני מתנדב כחובש במד"א, ומשחק פוטוולי ברמה חובבנית.
   en:
     - 'I’m a full-stack developer who likes taking an idea all the way to production: from the architecture and the database, through the API, to an interface that is a pleasure to use.'
     - Many of my projects started as hobbies, like cycling, games or a job search, and grew into real systems.
+    - Outside of code, I volunteer as an EMT with Magen David Adom (MDA), Israel’s national emergency medical service, and play amateur footvolley.
 # The "Experience" section on the home page: time and the kind of systems,
 # no company names. Newest first. "time" is shown above each item.
 experience:
@@ -70,12 +72,12 @@ experience:
 
 # Spoken languages, shown in the "About me" section. In order.
 spoken:
-  - he: { name: עברית, level: שפת אם, note: השפה שבה אני חושב, כותב ועובד כל יום, מול לקוחות ומול צוותים. }
-    en: { name: Hebrew, level: Native, note: The language I think, write and work in every day, with clients and with teams. }
-  - he: { name: אנגלית, level: שוטפת, note: 'עבודה יומיומית באנגלית: תיעוד טכני, Code Review, פגישות וכתיבה מקצועית.' }
-    en: { name: English, level: Fluent, note: 'Day-to-day professional English: technical docs, code reviews, meetings and written communication.' }
-  - he: { name: ספרדית, level: בינונית, note: נרכשה במהלך כ-9 חודשי טיול באמריקה הלטינית. שיחה יומיומית בנוחות, ואוצר המילים המקצועי עוד בבנייה. }
-    en: { name: Spanish, level: Intermediate, note: Picked up during about 9 months of travel across Latin America. Comfortable in everyday conversation, still building professional vocabulary. }
+  - he: { name: עברית, level: שפת אם }
+    en: { name: Hebrew, level: Native }
+  - he: { name: אנגלית, level: שוטפת }
+    en: { name: English, level: Fluent }
+  - he: { name: ספרדית, level: רמה בינונית }
+    en: { name: Spanish, level: Intermediate Proficiency }
 
 # The "Toolbox" section. Tool names are not translated.
 # Order inside each group (first = shown first):

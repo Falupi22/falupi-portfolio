@@ -194,10 +194,8 @@ export function Home() {
                   <dl className="spoken-list">
                     {profile.spoken.map((l) => (
                       <div key={l.en.name} className="spoken-item">
-                        <dt>
-                          {l[lang].name} <span className="spoken-level">{l[lang].level}</span>
-                        </dt>
-                        <dd>{l[lang].note}</dd>
+                        <dt>{l[lang].name}</dt>
+                        <dd className="spoken-level">{l[lang].level}</dd>
                       </div>
                     ))}
                   </dl>
