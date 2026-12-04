@@ -3,7 +3,7 @@
 A personal site that showcases my GitHub projects and my writing services (development, copywriting, poetry).
 Hebrew is the main language, with an English version. It has a bright blue and white "blueprint editorial" design.
 
-- **Pages:** home, projects, a page per project, services, contact, privacy policy, accessibility statement and 404.
+- **Pages:** home, projects, a page per project, services, contact, privacy policy, accessibility statement, 404 (not found) and 401 (unauthorized; also served with 403 for dotfiles and common attack paths).
 - **URLs:** `/he/…`, `/en/…`. `/` redirects to `/he/`.
 - **Content:** everything lives in [`content/`](content/README.md) as YAML files and images. You don't need to touch code to change it.
 - **Hosting:** one small Node service on **Railway**, which serves the static pages and handles the contact form.

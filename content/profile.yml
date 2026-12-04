@@ -90,11 +90,11 @@ skills:
   - title: { he: Backend, en: Backend }
     items: [FastAPI, Python, Socket.IO, Protobuf, Nest.js, C# / .NET, Node.js, TCP / UDP, Express, Java]
   - title: { he: נתונים והודעות, en: Data & messaging }
-    items: [Kafka, RabbitMQ, Redis, Elasticsearch, MySQL, MongoDB, PostgreSQL, Firebase]
+    items: [Kafka, RabbitMQ, Redis, Elasticsearch, MySQL, MongoDB, MSSQL, Firebase]
   - title: { he: ענן ו-DevOps, en: Cloud & DevOps }
     items: [Kubernetes, Helm, CI/CD, S3, Docker, Railway]
   - title: { he: כלים ו-AI, en: Tools & AI }
     items: [Grafana, Kibana, Cursor, Claude & GPT, Wireshark, Git, Postman]
 
 # Words that scroll across the strip under the headline.
-ticker: [TypeScript, React, Node.js, Nest.js, Python, FastAPI, C# / .NET, PostgreSQL, MongoDB, Redis, Kafka, RabbitMQ, Kubernetes, Docker]
+ticker: [TypeScript, React, Node.js, Nest.js, Python, FastAPI, C# / .NET, MSSQL, MongoDB, Redis, Kafka, RabbitMQ, Kubernetes, Docker]

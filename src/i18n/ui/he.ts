@@ -34,6 +34,7 @@ const he = {
       description: 'הצהרת הנגישות של האתר: התאמות שבוצעו לפי תקן ישראלי 5568 ו-WCAG 2.1 ברמה AA, ופרטים לפנייה.',
     },
     notFound: { title: 'הדף לא נמצא | {name}', description: 'הדף שחיפשתם לא קיים.' },
+    unauthorized: { title: 'אין הרשאה | {name}', description: 'אין לכם הרשאה לצפות בדף הזה.' },
   },
   nav: {
     home: 'בית',
@@ -155,6 +156,7 @@ const he = {
     legal: 'מידע משפטי',
   },
   notFound: { title: 'הדף לא נמצא', body: 'נראה שהקישור שבור או שהדף הועבר.', home: 'לדף הבית' },
+  unauthorized: { title: 'אין הרשאה', body: 'אין לכם הרשאה לצפות בדף הזה.', home: 'לדף הבית' },
   legal: {
     updated: 'עודכן לאחרונה:',
     privacy: [

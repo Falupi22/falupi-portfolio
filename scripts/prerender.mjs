@@ -36,6 +36,9 @@ for (const url of routes) {
 
 // 404 page (served by server/index.ts for unknown URLs, with a 404 status).
 await write(join(dist, '404.html'), page('/he/__not-found__/'));
+// 401 page (served by server/index.ts for /<lang>/unauthorized/ and blocked paths).
+await write(join(dist, '401.html'), page('/he/unauthorized/'));
+for (const lang of LANGS) await write(join(dist, '401', `${lang}.html`), page(`/${lang}/unauthorized/`));
 
 // "/" -> "/he/". server/index.ts redirects; this file covers static-only hosts.
 const target = `${site.url}/he/`;

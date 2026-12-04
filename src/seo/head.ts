@@ -77,8 +77,9 @@ export function getHead(pathname: string): Head {
   const m = t.meta;
   const known = sitePaths().includes(rest);
 
-  let title = m.notFound.title;
-  let description = m.notFound.description;
+  const errorMeta = rest === '/unauthorized/' ? m.unauthorized : m.notFound;
+  let title = errorMeta.title;
+  let description = errorMeta.description;
   let ogType: Head['ogType'] = 'website';
   const graph: Record<string, unknown>[] = [
     {

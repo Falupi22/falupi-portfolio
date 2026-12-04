@@ -26,6 +26,12 @@ if (!existsSync(join(DIST, 'he', 'index.html'))) {
   process.exit(1);
 }
 const notFoundPage = readFileSync(join(DIST, '404.html'), 'utf8');
+const unauthorizedPages: Record<string, string> = {
+  he: readFileSync(join(DIST, '401', 'he.html'), 'utf8'),
+  en: readFileSync(join(DIST, '401', 'en.html'), 'utf8'),
+};
+// Paths that must never be served (dotfiles, source, common attack probes): answer 403.
+const BLOCKED = /^\/(\.(?!well-known\/)|server\/|src\/|wp-admin|wp-login|phpmyadmin|admin(\/|$))/i;
 
 const SECURITY_HEADERS: Record<string, string> = {
   'Content-Security-Policy':
@@ -51,6 +57,15 @@ app.get('/healthz', (c) => c.text('ok', 200, { 'Cache-Control': 'no-store' }));
 
 app.post('/api/contact', (c) => contact(c.req.raw));
 app.all('/api/*', (c) => c.json({ ok: false, error: 'not_found' }, 404));
+
+app.get('/:lang/unauthorized/', (c) => {
+  const lang = c.req.param('lang') === 'en' ? 'en' : 'he';
+  return c.html(unauthorizedPages[lang], 401, { 'Cache-Control': 'no-store' });
+});
+app.use('*', async (c, next) => {
+  if (BLOCKED.test(c.req.path)) return c.html(unauthorizedPages.he, 403, { 'Cache-Control': 'no-store' });
+  return next();
+});
 
 // "/" -> the main language. Temporary (302), so the choice can change later.
 app.get('/', (c) => c.redirect(`/${DEFAULT_LANG}/`, 302));

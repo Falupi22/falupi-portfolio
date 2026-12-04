@@ -30,6 +30,7 @@ const en: Dict = {
       description: 'The accessibility statement of this site: what was done to meet Israeli Standard 5568 and WCAG 2.1 level AA, and how to reach me.',
     },
     notFound: { title: 'Page not found | {name}', description: 'The page you were looking for does not exist.' },
+    unauthorized: { title: 'Unauthorized | {name}', description: 'You do not have permission to view this page.' },
   },
   nav: {
     home: 'Home',
@@ -151,6 +152,7 @@ const en: Dict = {
     legal: 'Legal',
   },
   notFound: { title: 'Page not found', body: 'The link may be broken, or the page may have moved.', home: 'Go to the home page' },
+  unauthorized: { title: 'Unauthorized', body: 'You do not have permission to view this page.', home: 'Go to the home page' },
   legal: {
     updated: 'Last updated:',
     privacy: [

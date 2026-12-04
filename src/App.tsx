@@ -26,6 +26,7 @@ export function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="privacy" element={<Legal kind="privacy" />} />
         <Route path="accessibility" element={<Legal kind="accessibility" />} />
+        <Route path="unauthorized" element={<NotFound kind="unauthorized" />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
