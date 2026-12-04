@@ -6,7 +6,7 @@ order: 2
 featured: true
 # status: live | beta | archived | exercise  (delete the line for none)
 status: archived
-year: 2026
+year: 2024
 repo: https://github.com/Falupi22/job-search-blog-post
 live: https://job-search-blog-post.vercel.app
 # categories (for the filter): web | backend | desktop | fun
