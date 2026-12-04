@@ -9,6 +9,9 @@ COPY . .
 # Railway passes service variables to the build when they are declared here.
 ARG VITE_SITE_URL
 ENV VITE_SITE_URL=$VITE_SITE_URL
+# Optional: Google Tag Manager container (defaults to the one in src/config/site.ts; "off" disables analytics).
+ARG VITE_GTM_ID
+ENV VITE_GTM_ID=$VITE_GTM_ID
 RUN npm run build
 
 FROM node:22-alpine

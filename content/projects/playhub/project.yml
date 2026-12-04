@@ -1,0 +1,54 @@
+# Project page: /<lang>/projects/playhub/  (the folder name is the URL)
+# Field guide: content/README.md
+
+# Position in lists (1 = first). featured: true = also on the home page.
+order: 7
+featured: true
+year: 2026
+repo: https://github.com/Falupi22/playhub
+# categories (for the filter): web | backend | desktop | fun
+categories:
+  - web
+  - backend
+  - fun
+stack:
+  - C# / .NET 8
+  - ASP.NET Core SignalR
+  - PostgreSQL
+  - React 19
+  - TypeScript
+  - Mantine
+  - Claude API
+  - Ollama
+  - Docker
+# Picture on the project list and page: put an image in THIS folder and write its
+# file name, e.g.  cover: cover.png   ('' = use the drawn icon below instead)
+cover: cover.jpg
+# Drawn icon used when there is no cover: bike, alert, calendar, chart, cloud, wifi, cube, puzzle
+icon: puzzle
+# Optional screenshots for the project page (files in THIS folder):
+#   - file: screen-1.png
+#     alt: { he: תיאור התמונה, en: What the image shows }
+screenshots:
+  - file: screen-1.jpg
+    alt: { he: "משחק שש-בש מול בוט, עם לוח, שעון תור וצ'אט", en: "A Backgammon game against a bot, with the board, turn clock and chat" }
+he:
+  title: PlayHub
+  tagline: ערב משחקים בדפדפן, עם חברים, בוטים ו-AI
+  summary: אתר משחקים בזמן אמת עם בינגו, איקס-עיגול, שש-בש ושני משחקי מסיבה שה-AI מנחה (20 שאלות ודו-קרב סיפורים). שרת ב-C# עם SignalR ו-PostgreSQL, לקוח ב-React. כולל התחברות SSO, חברים, צ'אט פרטי ו"פרטי" קבוצתיים שנשארים יחד בין משחקים, ומעבדת AI ללמידת מודלי שפה.
+  highlights:
+    - חדרים בזמן אמת ב-SignalR; השרת מחזיק את מצב המשחק ובודק כל מהלך
+    - בוטים בשלוש רמות (minimax, הערכת עמדה בשש-בש) ומאמן שש-בש שמסביר את המהלך
+    - AI דרך Claude API או Ollama מקומי, עם תקרת הוצאה יומית וחודשית וחלופה בלי AI
+    - מעבדת AI - תיעוד כל קריאה, דירוג 👍/👎, ספסל בדיקות אוטומטי וייצוא לכוונון עדין (fine-tuning)
+    - חברים בחיפוש לפי שם או אימייל, צ'אט פרטי, "פרטי" קבוצתיים והזמנות למשחק
+en:
+  title: PlayHub
+  tagline: Game night in a browser tab, with friends, bots and AI
+  summary: A real-time game site with Bingo, Tic Tac Toe, Backgammon and two party games hosted by an AI (20 Questions and Story Duel). C# server with SignalR and PostgreSQL, React front end. SSO sign-in, friends, private chat, parties that stay together between games, and an AI lab for learning about language models.
+  highlights:
+    - Real-time rooms over SignalR; the server owns the game state and checks every move
+    - Bots at three levels (minimax, a Backgammon position evaluator) and a Backgammon coach that explains the engine's move
+    - AI through the Claude API or a local Ollama model, with daily and monthly spending caps and a non-AI fallback
+    - AI lab - every call logged, 👍/👎 ratings, an automatic test bench and an export for fine-tuning
+    - Friends found by name or email, private chat, parties and one-click game invites
