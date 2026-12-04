@@ -1,14 +1,13 @@
 # Editing the site's content
 
-Everything you will want to change lives in this folder: text, projects, poems and images.
+Everything you will want to change lives in this folder: text, projects and images.
 You don't need to touch any code.
 
 ```
 content/
   profile.yml          your name, slogan, intro, "About me", skills, links, photo
   services.yml         the services on the Services page
-  poems.yml            the poems on the Services page
-  more-repos.yml       the small repos under "More on GitHub"
+  more-repos.yml       the small repos under "More on GitHub" (hidden while empty)
   images/              your photo (and any shared image)
   projects/
     bike-health/       one folder per project. The folder name is the URL:
@@ -17,8 +16,8 @@ content/
       screen-1.png       (optional) screenshots
 ```
 
-Every text has three versions: `he` (Hebrew, the main language), `en` and `es`.
-All three are required. If one is missing, the site won't build, and the error names the file and the field.
+Every text has two versions: `he` (Hebrew, the main language) and `en`.
+Both are required. If one is missing, the site won't build, and the error names the file and the field.
 
 ## Try it locally
 
@@ -42,12 +41,11 @@ If you made a mistake, the terminal and the browser show a message like
 | Give a project a picture | Put `cover.png` (or .jpg/.webp, about 1200×800) in the project's folder, then set `cover: cover.png` |
 | Add screenshots to a project page | Put the files in the project's folder and list them under `screenshots:` (see the comment in any `project.yml`) |
 | Hide a project | Delete its folder (it stays in git history) |
-| Add a real poem | `poems.yml`: replace a sample and delete its `placeholder: true` line |
 | Change a service | `services.yml` |
 | Change the words in the moving strip | `profile.yml` → `ticker` |
 
 Interface text, such as buttons, menu labels and the privacy and accessibility pages, is in
-`src/i18n/ui/he.ts`, `en.ts` and `es.ts`.
+`src/i18n/ui/he.ts` and `en.ts`.
 
 ## YAML in 30 seconds
 
@@ -71,7 +69,7 @@ body: |
 - Supported formats: `.png`, `.jpg`, `.jpeg`, `.webp`, `.avif`, `.gif`, `.svg`.
 - Images are fingerprinted and cached at build time, so replacing a file is enough. No cache clearing is needed.
 - Keep files under about 400 KB. Export at about 1200 px wide, or use https://squoosh.app.
-- Project covers and the photo are decorative or labelled automatically. Screenshots need an `alt` text in all three languages that describes what they show.
+- Project covers and the photo are decorative or labelled automatically. Screenshots need an `alt` text in both languages that describes what they show.
 
 ## Publishing a change
 

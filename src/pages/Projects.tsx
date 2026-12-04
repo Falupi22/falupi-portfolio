@@ -38,26 +38,28 @@ export function Projects() {
           </div>
         </div>
       </section>
-      <section className="section section-tint" aria-labelledby="more-title">
-        <div className="container">
-          <SectionHead id="more-title" title={t.projects.moreTitle} intro={t.projects.moreIntro} />
-          <ul className="repo-list">
-            {moreRepos.map((r) => (
-              <li key={r.repo} className="repo-item">
-                <ExternalLink href={r.repo} className="repo-name">
-                  <span dir="ltr">{r.name}</span>
-                </ExternalLink>
-                <p>{r.text[lang]}</p>
-                {r.language && (
-                  <span className="tag" dir="ltr">
-                    {r.language}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {moreRepos.length > 0 && (
+        <section className="section section-tint" aria-labelledby="more-title">
+          <div className="container">
+            <SectionHead id="more-title" title={t.projects.moreTitle} intro={t.projects.moreIntro} />
+            <ul className="repo-list">
+              {moreRepos.map((r) => (
+                <li key={r.repo} className="repo-item">
+                  <ExternalLink href={r.repo} className="repo-name">
+                    <span dir="ltr">{r.name}</span>
+                  </ExternalLink>
+                  <p>{r.text[lang]}</p>
+                  {r.language && (
+                    <span className="tag" dir="ltr">
+                      {r.language}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </>
   );
 }

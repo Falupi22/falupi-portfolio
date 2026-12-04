@@ -9,6 +9,8 @@ export const site = {
   /** Public URL, no trailing slash. Set VITE_SITE_URL at build time (Railway variable). */
   url: ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://falupi-portfolio.up.railway.app').replace(/\/$/, ''),
   github: profile.links.github,
+  /** The CV PDF in public/ (replace the file to update it). */
+  cv: '/tal-frumkin-cv.pdf',
   githubUser: profile.links.github.replace(/\/$/, '').split('/').pop() ?? '',
   linkedin: profile.links.linkedin,
   /** Image used when a page is shared (1200x630). Lives in /public. */

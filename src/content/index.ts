@@ -10,7 +10,6 @@
 import { LANGS, type Lang } from '../i18n/languages';
 import profileYml from '../../content/profile.yml';
 import servicesYml from '../../content/services.yml';
-import poemsYml from '../../content/poems.yml';
 import moreReposYml from '../../content/more-repos.yml';
 
 /* ---------------------------------------------------------------- types */
@@ -53,6 +52,10 @@ export interface Profile {
   roles: PerLang<string[]>;
   intro: PerLang<string>;
   about: PerLang<string[]>;
+  experience: {
+    summary: PerLang<string>;
+    items: { time: PerLang<string>; text: PerLang<{ title: string; body: string }> }[];
+  };
   skills: { title: PerLang<string>; items: string[] }[];
   ticker: string[];
 }
@@ -61,14 +64,6 @@ export interface Service {
   id: string;
   icon: 'code' | 'pen' | 'feather';
   text: PerLang<{ title: string; body: string; points: string[] }>;
-}
-
-export interface Poem {
-  title: string;
-  language: Lang;
-  body: string;
-  note?: string;
-  placeholder: boolean;
 }
 
 export interface MoreRepo {
@@ -152,6 +147,23 @@ export const profile: Profile = {
       items: texts(o.items, PF, `skills[${i + 1}].items`),
     };
   }),
+  experience: (() => {
+    const e = obj(p.experience, PF, 'experience');
+    return {
+      summary: perLang(e.summary, PF, 'experience.summary', (x, k) => text(x, PF, k)),
+      items: list(e.items, PF, 'experience.items').map((x, i) => {
+        const o = obj(x, PF, `experience.items[${i + 1}]`);
+        const key = `experience.items[${i + 1}]`;
+        return {
+          time: perLang(o.time, PF, `${key}.time`, (v, k) => text(v, PF, k)),
+          text: perLang(o, PF, key, (v, k) => {
+            const t = obj(v, PF, k);
+            return { title: text(t.title, PF, `${k}.title`), body: text(t.body, PF, `${k}.body`) };
+          }),
+        };
+      }),
+    };
+  })(),
   ticker: p.ticker === undefined ? [] : texts(p.ticker, PF, 'ticker'),
 };
 
@@ -206,7 +218,7 @@ export const projects: Project[] = Object.entries(projectFiles)
 
 export const findProject = (slug: string | undefined) => projects.find((pr) => pr.slug === slug);
 
-/* ------------------------------------------------ services, poems, repos */
+/* ------------------------------------------------ services, repos */
 
 const SF = 'content/services.yml';
 export const services: Service[] = list(servicesYml, SF, '(file)').map((s, i) => {
@@ -219,18 +231,6 @@ export const services: Service[] = list(servicesYml, SF, '(file)').map((s, i) =>
       const t = obj(x, SF, k);
       return { title: text(t.title, SF, `${k}.title`), body: text(t.body, SF, `${k}.body`), points: texts(t.points, SF, `${k}.points`) };
     }),
-  };
-});
-
-const POF = 'content/poems.yml';
-export const poems: Poem[] = list(poemsYml, POF, '(file)').map((x, i) => {
-  const o = obj(x, POF, `poem ${i + 1}`);
-  return {
-    title: text(o.title, POF, `poem ${i + 1}: title`),
-    language: oneOf(o.language, LANGS, POF, `poem ${i + 1}: language`),
-    body: text(o.body, POF, `poem ${i + 1}: body`),
-    note: text(o.note, POF, `poem ${i + 1}: note`, true) || undefined,
-    placeholder: o.placeholder === true,
   };
 });
 

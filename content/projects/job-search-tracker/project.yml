@@ -2,7 +2,7 @@
 # Field guide: content/README.md
 
 # Position in lists (1 = first). featured: true = also on the home page.
-order: 4
+order: 2
 featured: true
 # status: live | beta | archived | exercise  (delete the line for none)
 status: live
@@ -15,21 +15,22 @@ categories:
 stack:
   - React
   - TypeScript
-  - Vite
-  - MUI
-  - Tailwind CSS
-  - Firebase
   - Recharts
-  - Markdown
+  - Firebase
+  - MUI
+  - Vite
+  - Vitest
 # Picture on the project list and page: put an image in THIS folder and write its
 # file name, e.g.  cover: cover.png   ('' = use the drawn icon below instead)
-cover: ''
+cover: cover.png
 # Drawn icon used when there is no cover: bike, alert, calendar, chart, cloud, wifi, cube, puzzle
 icon: chart
 # Optional screenshots for the project page (files in THIS folder):
 #   - file: screen-1.png
-#     alt: { he: תיאור התמונה, en: What the image shows, es: Qué muestra la imagen }
-screenshots: []
+#     alt: { he: תיאור התמונה, en: What the image shows }
+screenshots:
+  - file: screen-1.png
+    alt: { he: "גרפי \"מי מגייס\" במצב כהה: בועות לפי תחום, מפת שטחים לפי עיר וריבועים לפי סוג חברה", en: "The \"Who is hiring\" charts in dark mode: bubbles by field, a treemap by city and squares by company type" }
 he:
   title: מסע חיפוש העבודה
   tagline: חיפוש העבודה שלי, מתועד באתר
@@ -50,13 +51,3 @@ en:
     - Firebase for data
     - Right-to-left support with MUI and stylis-plugin-rtl
     - Live on Vercel
-es:
-  title: Mi búsqueda de empleo
-  tagline: Mi búsqueda de trabajo, documentada en un sitio web
-  summary: 'Un sitio que documenta mi búsqueda de empleo: publicaciones, cifras y gráficos del proceso. Hecho con React y TypeScript, con Firebase, gráficos con Recharts y soporte completo de hebreo de derecha a izquierda.'
-  highlights:
-    - Publicaciones escritas en Markdown
-    - Gráficos y estadísticas del proceso con Recharts
-    - Firebase para los datos
-    - Soporte de derecha a izquierda con MUI y stylis-plugin-rtl
-    - En producción en Vercel

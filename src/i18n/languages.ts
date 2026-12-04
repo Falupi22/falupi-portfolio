@@ -1,4 +1,4 @@
-export const LANGS = ['he', 'en', 'es'] as const;
+export const LANGS = ['he', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 
 /** Hebrew is the main language: it is the x-default and where "/" redirects. */
@@ -7,7 +7,6 @@ export const DEFAULT_LANG: Lang = 'he';
 export const LANG_META: Record<Lang, { label: string; short: string; dir: 'rtl' | 'ltr'; locale: string }> = {
   he: { label: 'עברית', short: 'עב', dir: 'rtl', locale: 'he_IL' },
   en: { label: 'English', short: 'EN', dir: 'ltr', locale: 'en_US' },
-  es: { label: 'Español', short: 'ES', dir: 'ltr', locale: 'es_ES' },
 };
 
 export function isLang(value: string | undefined): value is Lang {

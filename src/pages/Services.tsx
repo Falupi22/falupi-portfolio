@@ -1,13 +1,11 @@
 import { Link } from 'react-router-dom';
-import { poems, services } from '../content';
+import { services } from '../content';
 import { useI18n } from '../i18n';
-import { LANG_META } from '../i18n/languages';
 import { Icon } from '../components/Icon';
 import { PageHeader } from '../components/PageHeader';
-import { SectionHead } from '../components/SectionHead';
 
 export function Services() {
-  const { lang, dir, t, to } = useI18n();
+  const { lang, t, to } = useI18n();
   return (
     <>
       <PageHeader title={t.services.title} intro={t.services.intro} />
@@ -37,32 +35,6 @@ export function Services() {
           })}
         </div>
       </section>
-
-      {poems.length > 0 && (
-        <section className="section section-tint" aria-labelledby="poetry-title">
-          <div className="container">
-            <SectionHead id="poetry-title" title={t.services.poetryTitle} intro={t.services.poetryIntro} />
-            <div className="poems">
-              {poems.map((p) => (
-                <figure key={p.title} className="poem reveal" lang={p.language} dir={LANG_META[p.language].dir}>
-                  {p.placeholder && (
-                    <span className="badge badge-placeholder" lang={lang} dir={dir}>
-                      {t.services.placeholder}
-                    </span>
-                  )}
-                  <figcaption className="poem-title">{p.title}</figcaption>
-                  <blockquote className="poem-body">
-                    {p.body.split(/\n\s*\n/).map((stanza, i) => (
-                      <p key={i}>{stanza}</p>
-                    ))}
-                  </blockquote>
-                  {p.note && <p className="poem-note">{p.note}</p>}
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="section band" aria-labelledby="services-cta">
         <div className="container band-inner reveal">

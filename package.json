@@ -11,6 +11,7 @@
     "dev": "vite",
     "build": "npm run typecheck && npm run build:client && npm run build:ssr && npm run prerender && npm run build:server",
     "start": "node dist-server/index.mjs",
+    "start:local": "node --env-file=.env dist-server/index.mjs",
     "preview": "npm run build && npm start",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",

@@ -9,7 +9,7 @@
     points:
       - אפליקציות React ו-TypeScript
       - צד שרת ב-Node.js וב-Python
-      - מסדי נתונים, תורים ו-Cloud
+      - מסדי נתונים, עדכונים בזמן אמת ואחסון
       - אתרים מהירים, נגישים ומותאמים ל-SEO
   en:
     title: Web & software development
@@ -17,65 +17,5 @@
     points:
       - React and TypeScript apps
       - Back ends in Node.js and Python
-      - Databases, queues and the cloud
+      - Databases, real-time updates and hosting
       - Fast, accessible, SEO-friendly websites
-  es:
-    title: Desarrollo web y de software
-    body: Sitios y aplicaciones web de punta a punta, APIs, automatizaciones e integraciones entre sistemas.
-    points:
-      - Aplicaciones en React y TypeScript
-      - Back ends en Node.js y Python
-      - Bases de datos, colas y la nube
-      - Sitios rápidos, accesibles y optimizados para SEO
-- id: copy
-  icon: pen
-  he:
-    title: קופירייטינג
-    body: 'טקסטים שאנשים באמת קוראים: לאתרים, לדפי נחיתה, למוצרים ולרשתות החברתיות.'
-    points:
-      - טקסטים לאתרים ולדפי נחיתה
-      - דפי "אודות" וסיפור מותג
-      - תיאורי מוצרים ומיקרו-קופי
-      - עברית ואנגלית
-  en:
-    title: Copywriting
-    body: 'Copy that people actually read: for websites, landing pages, products and social media.'
-    points:
-      - Website and landing page copy
-      - “About” pages and brand stories
-      - Product descriptions and microcopy
-      - Hebrew and English
-  es:
-    title: Copywriting
-    body: 'Textos que la gente realmente lee: para sitios web, landing pages, productos y redes sociales.'
-    points:
-      - Textos para sitios web y landing pages
-      - Páginas “Sobre nosotros” e historia de marca
-      - Descripciones de productos y microcopy
-      - Hebreo e inglés
-- id: poetry
-  icon: feather
-  he:
-    title: שירה וכתיבה יצירתית
-    body: שיר אישי לאירוע, ברכה שלא נשמעת כמו כל ברכה, או טקסט עם נשמה למותג.
-    points:
-      - שירים בהזמנה לחתונות, ימי הולדת ואירועים
-      - מילים לשירים ו-Spoken Word
-      - טקסטים יצירתיים למותגים
-      - עריכה וליטוש של טקסטים קיימים
-  en:
-    title: Poetry & creative writing
-    body: A personal poem for an event, a toast that doesn’t sound like every other toast, or copy with a soul for a brand.
-    points:
-      - Custom poems for weddings, birthdays and events
-      - Song lyrics and spoken word
-      - Creative copy for brands
-      - Editing and polishing existing texts
-  es:
-    title: Poesía y escritura creativa
-    body: Un poema personal para un evento, un brindis que no suena como todos, o un texto con alma para una marca.
-    points:
-      - Poemas por encargo para bodas, cumpleaños y eventos
-      - Letras de canciones y spoken word
-      - Textos creativos para marcas
-      - Edición y pulido de textos existentes

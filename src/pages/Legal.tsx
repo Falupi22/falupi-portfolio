@@ -8,7 +8,7 @@ export function Legal({ kind }: { kind: 'privacy' | 'accessibility' }) {
   const sections = t.legal[kind];
   const title = kind === 'privacy' ? t.footer.privacy : t.footer.accessibility;
   const date = new Date(`${site.policiesUpdated}T12:00:00Z`).toLocaleDateString(
-    { he: 'he-IL', en: 'en-GB', es: 'es-ES' }[lang],
+    { he: 'he-IL', en: 'en-GB' }[lang],
     { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' },
   );
   return (

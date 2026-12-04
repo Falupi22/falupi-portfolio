@@ -50,7 +50,7 @@ await write(
 <link rel="canonical" href="${target}">
 <meta http-equiv="refresh" content="0; url=/he/">
 </head>
-<body><p><a href="/he/">עברית</a> · <a href="/en/">English</a> · <a href="/es/">Español</a></p></body>
+<body><p><a href="/he/">עברית</a> · <a href="/en/">English</a></p></body>
 </html>
 `,
 );

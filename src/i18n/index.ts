@@ -2,7 +2,6 @@ import { useLocation } from 'react-router-dom';
 import { profile } from '../content';
 import he, { type Dict } from './ui/he';
 import en from './ui/en';
-import es from './ui/es';
 import { LANG_META, localePath, splitPath, type Lang } from './languages';
 
 /** Fills "{name}" in page titles and descriptions with the name from content/profile.yml. */
@@ -14,7 +13,6 @@ function withName(d: Dict, name: string): Dict {
 export const dicts: Record<Lang, Dict> = {
   he: withName(he, profile.name.he),
   en: withName(en, profile.name.en),
-  es: withName(es, profile.name.es),
 };
 
 /** Current language, its dictionary and a helper to build links in that language. */

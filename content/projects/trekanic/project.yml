@@ -2,7 +2,7 @@
 # Field guide: content/README.md
 
 # Position in lists (1 = first). featured: true = also on the home page.
-order: 3
+order: 5
 featured: true
 # status: live | beta | archived | exercise  (delete the line for none)
 status: archived
@@ -13,26 +13,29 @@ categories:
   - web
   - backend
 stack:
-  - TypeScript
   - React
-  - Chakra UI
-  - Zustand
   - Node.js
-  - Express
   - MongoDB
-  - Mongoose
-  - Passport
   - Socket.IO
-  - Nodemailer
+  - TypeScript
+  - Express
+  - Mantine
+  - FullCalendar
 # Picture on the project list and page: put an image in THIS folder and write its
 # file name, e.g.  cover: cover.png   ('' = use the drawn icon below instead)
-cover: ''
+cover: cover.png
 # Drawn icon used when there is no cover: bike, alert, calendar, chart, cloud, wifi, cube, puzzle
 icon: calendar
 # Optional screenshots for the project page (files in THIS folder):
 #   - file: screen-1.png
-#     alt: { he: תיאור התמונה, en: What the image shows, es: Qué muestra la imagen }
-screenshots: []
+#     alt: { he: תיאור התמונה, en: What the image shows }
+screenshots:
+  - file: screen-1.png
+    alt: { he: "לוח התורים של המנהל", en: "The admin calendar" }
+  - file: screen-2.png
+    alt: { he: "קביעת תור: השעה שנבחרה שמורה ל-5 דקות", en: "Booking: the chosen time is held for 5 minutes" }
+  - file: screen-3.png
+    alt: { he: "היסטוריית ההתראות של הלקוח", en: "The customer's alert history" }
 he:
   title: Trekanic
   tagline: זימון תורים למעבדת אופניים
@@ -41,7 +44,10 @@ he:
     - קביעה, עריכה וביטול של תורים בממשק מותאם לנייד
     - לוח תורים למנהל, עם עריכה ומחיקה
     - מיילים אוטומטיים ללקוח על כל שינוי או ביטול
-    - כניסה ללקוחות מורשים בלבד, עם Passport ו-Sessions
+    - 'עדכונים חיים: שינוי או ביטול של תור מופיעים מיד אצל הלקוח והמנהל, עם Socket.IO'
+    - השעה שנבחרה נשמרת ללקוח ל-5 דקות, כדי שאף אחד לא יתפוס אותה באמצע ההזמנה
+    - היסטוריית התראות לכל משתמש, והגבלת קצב בקשות לכל חשבון
+    - כניסה ללקוחות מורשים בלבד, עם Sessions מאובטחים
     - מונו-ריפו של לקוח ושרת ב-TypeScript
 en:
   title: Trekanic
@@ -51,15 +57,8 @@ en:
     - Book, edit and cancel appointments in a mobile-friendly UI
     - Admin scheduler with edit and delete
     - Automatic emails to the client on every change or cancellation
-    - Access for verified clients only, with Passport and sessions
+    - 'Live updates: a moved or cancelled appointment shows up instantly for the client and the admin, with Socket.IO'
+    - The chosen time is held for 5 minutes, so nobody takes it while the client finishes booking
+    - Alert history for every user, and per-account rate limiting
+    - Access for verified clients only, with secure sessions
     - TypeScript monorepo with client and server packages
-es:
-  title: Trekanic
-  tagline: Agenda de citas para un taller de bicicletas
-  summary: Una plataforma donde los clientes de un taller de bicicletas reservan, modifican y cancelan citas desde cualquier dispositivo. El administrador tiene una agenda completa y cada cambio que hace envía un correo automático al cliente. Actualmente el proyecto está archivado.
-  highlights:
-    - Reservar, editar y cancelar citas en una interfaz adaptada al móvil
-    - Agenda de administración con edición y borrado
-    - Correos automáticos al cliente ante cada cambio o cancelación
-    - Acceso solo para clientes verificados, con Passport y sesiones
-    - Monorepo en TypeScript con paquetes de cliente y servidor

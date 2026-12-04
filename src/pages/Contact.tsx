@@ -182,6 +182,11 @@ export function Contact() {
                   <Icon name="github" /> {c.github} <span dir="ltr">(@{site.githubUser})</span>
                 </ExternalLink>
               </li>
+              <li>
+                <a href={site.cv} download type="application/pdf" hrefLang="en">
+                  <Icon name="download" /> {c.cv}
+                </a>
+              </li>
               {site.linkedin && (
                 <li>
                   <ExternalLink href={site.linkedin}>

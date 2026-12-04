@@ -18,6 +18,7 @@ const paths = {
   pause: 'M6 5h4v14H6V5Zm8 0h4v14h-4V5Z',
   play: 'M8 5v14l11-7L8 5Z',
   arrowUpRight: 'M7 7h10v10h-2V10.41l-8.29 8.3-1.42-1.42L13.59 9H7V7Z',
+  download: 'M19 9h-4V3H9v6H5l7 7 7-7ZM5 18v2h14v-2H5Z',
   check: 'M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z',
 } as const;
 

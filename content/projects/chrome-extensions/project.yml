@@ -2,7 +2,7 @@
 # Field guide: content/README.md
 
 # Position in lists (1 = first). featured: true = also on the home page.
-order: 8
+order: 6
 featured: false
 year: 2024
 repo: https://github.com/Falupi22/useful-chrome-extensions
@@ -11,7 +11,7 @@ categories:
   - fun
 stack:
   - JavaScript
-  - Chrome Extensions API
+  - Chrome Extensions
 # Picture on the project list and page: put an image in THIS folder and write its
 # file name, e.g.  cover: cover.png   ('' = use the drawn icon below instead)
 cover: ''
@@ -19,7 +19,7 @@ cover: ''
 icon: puzzle
 # Optional screenshots for the project page (files in THIS folder):
 #   - file: screen-1.png
-#     alt: { he: תיאור התמונה, en: What the image shows, es: Qué muestra la imagen }
+#     alt: { he: תיאור התמונה, en: What the image shows }
 screenshots: []
 he:
   title: תוספים שימושיים ל-Chrome
@@ -35,10 +35,3 @@ en:
   highlights:
     - 'voice-control: mutes every tab playing audio'
     - 'close-stackoverflow: closes all Stack Overflow tabs'
-es:
-  title: Extensiones útiles para Chrome
-  tagline: Pequeñas extensiones para el día a día
-  summary: 'Un conjunto de extensiones de Chrome para usuarios y desarrolladores: silenciar todas las pestañas que reproducen audio y cerrar todas las pestañas de Stack Overflow de la ventana, desde el menú contextual.'
-  highlights:
-    - 'voice-control: silencia todas las pestañas con audio'
-    - 'close-stackoverflow: cierra todas las pestañas de Stack Overflow'

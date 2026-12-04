@@ -33,7 +33,7 @@ for (const file of files) {
   const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
   need(desc && desc.length >= 50 && desc.length <= 170, `description length ${desc?.length}`);
   need(/<link rel="canonical" href="https?:\/\/[^"]+\/"/.test(html), 'missing canonical');
-  for (const hl of ['he', 'en', 'es', 'x-default']) need(html.includes(`hreflang="${hl}"`), `missing hreflang ${hl}`);
+  for (const hl of ['he', 'en', 'x-default']) need(html.includes(`hreflang="${hl}"`), `missing hreflang ${hl}`);
   need(html.includes('property="og:image"'), 'missing og:image');
   need(html.includes('application/ld+json'), 'missing JSON-LD');
   need((html.match(/<h1[\s>]/g) || []).length === 1, 'must have exactly one <h1>');

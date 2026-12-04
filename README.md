@@ -1,10 +1,10 @@
-# Portfolio site: "Fast. Simple. Zero engagement."
+# Portfolio site: "Fast. Simple. Zero hassle."
 
 A personal site that showcases my GitHub projects and my writing services (development, copywriting, poetry).
-Hebrew is the main language, with English and Spanish versions. It has a bright blue and white "blueprint editorial" design.
+Hebrew is the main language, with an English version. It has a bright blue and white "blueprint editorial" design.
 
-- **Pages:** home, projects, a page per project, services (with poems), contact, privacy policy, accessibility statement and 404.
-- **URLs:** `/he/…`, `/en/…`, `/es/…`. `/` redirects to `/he/`.
+- **Pages:** home, projects, a page per project, services, contact, privacy policy, accessibility statement and 404.
+- **URLs:** `/he/…`, `/en/…`. `/` redirects to `/he/`.
 - **Content:** everything lives in [`content/`](content/README.md) as YAML files and images. You don't need to touch code to change it.
 - **Hosting:** one small Node service on **Railway**, which serves the static pages and handles the contact form.
 
@@ -15,25 +15,29 @@ npm install
 npm run dev          # http://localhost:5173 . Content edits show instantly; the contact form works too
 npm run build        # typecheck → client build → prerender 42 pages → bundle the server
 npm start            # run the production server on http://localhost:8080 (after build)
+npm run start:local  # same, with the contact-form settings from .env
 npm run check:seo    # checks every built page (title, description, canonical, hreflang, h1...)
 npm run lint         # ESLint, including the strict jsx-a11y accessibility rules
 ```
 
 Node 20 or newer.
 
+**Contact form email on your computer:** `powershell -ExecutionPolicy Bypass -File scripts\setup-contact-email.ps1`
+writes `.env` with the Resend key you already use for the folder-scan emails, so messages go to your inbox.
+
 ## Architecture
 
 ```
 content/                    ← EVERYTHING YOU EDIT (see content/README.md)
   profile.yml               name, slogan, intro, about, skills, links, photo
-  services.yml  poems.yml  more-repos.yml
+  services.yml  more-repos.yml
   images/                   photo and shared images
   projects/<slug>/          project.yml + optional cover / screenshots (folder name = URL)
 
 src/
   content/index.ts          loads + validates content/ (clear errors naming file and field), resolves images
   config/site.ts            technical settings: site URL, OG image, policy date
-  i18n/ui/he.ts en.ts es.ts interface text (buttons, labels, meta titles, privacy & accessibility pages)
+  i18n/ui/he.ts en.ts    interface text (buttons, labels, meta titles, privacy & accessibility pages)
   i18n/                     languages, RTL/LTR, path helpers, useI18n()
   seo/head.ts               <title>, meta, canonical, hreflang, Open Graph, JSON-LD (one source for build + browser)
   components/               Header, Footer, ProjectRow, ProjectCover, Ticker, SectionHead, A11yPanel, ...
@@ -56,7 +60,7 @@ Dockerfile  railway.json    Railway build and deploy (health check on /healthz)
 
 1. `vite build` bundles the React app. YAML files become plain data, and images in `content/` get fingerprinted URLs.
 2. `vite build --ssr` bundles `entry-server.tsx` for Node.
-3. `scripts/prerender.mjs` renders each of the 42 routes (14 pages × 3 languages) to `dist/<lang>/<page>/index.html`. Each page gets the right `<html lang dir>` and a complete `<head>`. The script also writes `sitemap.xml`, `robots.txt` and `404.html`.
+3. `scripts/prerender.mjs` renders each route (pages × 2 languages) to `dist/<lang>/<page>/index.html`. Each page gets the right `<html lang dir>` and a complete `<head>`. The script also writes `sitemap.xml`, `robots.txt` and `404.html`.
 4. `esbuild` bundles `server/` into one file, `dist-server/index.mjs`, so the runtime image needs no `node_modules`.
 
 Search engines and link previews get finished HTML. In the browser, React **hydrates** it, and navigation is client-side after that.
@@ -135,18 +139,18 @@ Images in `public/` (`og.png`, icons) can be regenerated with `python tools/make
 
 ## Deploying to Railway
 
-Nothing has been pushed or deployed yet. When you are happy with it:
+The code lives at https://github.com/Falupi22/falupi-portfolio and Railway deploys every push to `main`. To set it up from scratch:
 
 1. **Create the GitHub repo.** The GitHub CLI is not installed on this machine. Either install it (`winget install GitHub.cli`, then `gh auth login`) and run:
    ```bash
-   gh repo create Falupi22/portfolio --public --source . --push
+   gh repo create Falupi22/falupi-portfolio --public --source . --push
    ```
    or create an empty repo on github.com and run:
    ```bash
-   git remote add origin https://github.com/Falupi22/portfolio.git
+   git remote add origin https://github.com/Falupi22/falupi-portfolio.git
    git push -u origin main
    ```
-2. **Railway:** open the Railway project you already have (or create a new one) and choose **+ New → GitHub Repo → Falupi22/portfolio**. Railway reads `railway.json`, builds the `Dockerfile` and checks `/healthz`.
+2. **Railway:** open the Railway project you already have (or create a new one) and choose **+ New → GitHub Repo → Falupi22/falupi-portfolio**. Railway reads `railway.json`, builds the `Dockerfile` and checks `/healthz`.
 3. **Variables** (the service's **Variables** tab):
    - `VITE_SITE_URL`: the public URL with no trailing slash, e.g. `https://<name>.up.railway.app` or your domain. It is used at build time.
    - `RESEND_API_KEY`: from resend.com (the free tier is enough)

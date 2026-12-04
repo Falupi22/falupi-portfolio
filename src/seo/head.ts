@@ -50,7 +50,7 @@ function person(lang: Lang) {
     image: abs(site.ogImage),
     jobTitle: profile.roles[lang][0],
     slogan: profile.slogan[lang].join(' '),
-    knowsAbout: ['TypeScript', 'React', 'Node.js', 'Python', 'PostgreSQL', 'Docker', 'Kubernetes', 'AWS', 'Copywriting', 'Poetry'],
+    knowsAbout: ['TypeScript', 'React', 'Node.js', 'Python', 'Nest.js', 'FastAPI', 'C#', 'PostgreSQL', 'MongoDB', 'Redis', 'Kafka', 'RabbitMQ', 'Docker', 'Kubernetes', 'Copywriting', 'Poetry'],
     knowsLanguage: ['he', 'en'],
     sameAs: [site.github, site.linkedin].filter(Boolean),
     address: { '@type': 'PostalAddress', addressCountry: site.country },

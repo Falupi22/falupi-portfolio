@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { profile, projects } from '../content';
 import { useI18n } from '../i18n';
 import { Icon } from '../components/Icon';
+import { site } from '../config/site';
 import { ProjectRow } from '../components/ProjectRow';
 import { RotatingRoles } from '../components/RotatingRoles';
 import { SectionHead } from '../components/SectionHead';
@@ -63,9 +64,12 @@ function HeroTerminal() {
   );
 }
 
+/** How many featured projects the home page shows (the rest are on the projects page). */
+const HOME_PROJECTS = 5;
+
 export function Home() {
   const { lang, t, to, name } = useI18n();
-  const featured = projects.filter((p) => p.featured);
+  const featured = projects.filter((p) => p.featured).slice(0, HOME_PROJECTS);
   const heroRef = useSpotlight();
   const slogan = profile.slogan[lang];
 
@@ -130,9 +134,24 @@ export function Home() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="experience-title">
+        <div className="container">
+          <SectionHead num="02" id="experience-title" title={t.home.experienceTitle} intro={profile.experience.summary[lang]} />
+          <ol className="experience">
+            {profile.experience.items.map((x) => (
+              <li key={x.time.en} className="experience-item reveal">
+                <p className="eyebrow">{x.time[lang]}</p>
+                <h3 className="experience-title">{x.text[lang].title}</h3>
+                <p>{x.text[lang].body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section className="section section-tint" aria-labelledby="skills-title">
         <div className="container">
-          <SectionHead num="02" id="skills-title" title={t.home.skillsTitle} />
+          <SectionHead num="03" id="skills-title" title={t.home.skillsTitle} />
           <div className="toolbox">
             {profile.skills.map((g) => (
               <div key={g.title.en} className="toolbox-group reveal">
@@ -152,7 +171,7 @@ export function Home() {
 
       <section className="section" aria-labelledby="about-title">
         <div className="container">
-          <SectionHead num="03" id="about-title" title={t.home.aboutTitle} />
+          <SectionHead num="04" id="about-title" title={t.home.aboutTitle} />
           <div className="about">
             <div className="about-photo reveal">
               {profile.photo ? (
@@ -169,6 +188,9 @@ export function Home() {
                   {p}
                 </p>
               ))}
+              <a className="btn btn-primary cv-link" href={site.cv} download type="application/pdf" hrefLang="en">
+                <Icon name="download" /> {t.home.cv}
+              </a>
             </div>
           </div>
         </div>
@@ -177,7 +199,7 @@ export function Home() {
       <section className="section band" aria-labelledby="services-teaser-title">
         <div className="container band-inner reveal">
           <div>
-            <p className="eyebrow">04</p>
+            <p className="eyebrow">05</p>
             <h2 id="services-teaser-title">{t.home.servicesTitle}</h2>
             <p>{t.home.servicesBody}</p>
           </div>

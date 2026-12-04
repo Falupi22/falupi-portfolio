@@ -9,7 +9,7 @@ BLUE, INK, WHITE = (26, 92, 255), (10, 22, 51), (255, 255, 255)
 GRID = (255, 255, 255, 30)
 
 NAME = "Tal Frumkin"
-SLOGAN = ["Fast.", "Simple.", "Zero engagement."]
+SLOGAN = ["Fast.", "Simple.", "Zero hassle."]
 FOOT = "Full-stack developer · Copywriter · Poet   /   github.com/Falupi22"
 
 

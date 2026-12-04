@@ -97,7 +97,7 @@ export async function POST(request: Request): Promise<Response> {
   const email = clean(data.email, LIMITS.email);
   const subject = clean(data.subject, LIMITS.subject);
   const message = clean(data.message, LIMITS.message, true);
-  const lang = ['he', 'en', 'es'].includes(String(data.lang)) ? String(data.lang) : 'he';
+  const lang = ['he', 'en'].includes(String(data.lang)) ? String(data.lang) : 'he';
 
   const errors: string[] = [];
   if (name.length < 2) errors.push('name');

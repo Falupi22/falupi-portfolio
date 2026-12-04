@@ -1,29 +1,29 @@
 /**
  * Hebrew interface text (the main language). This file defines the shape:
- * en.ts and es.ts must have exactly the same keys, or the build fails.
+ * en.ts must have exactly the same keys, or the build fails.
  *
  * This file holds interface text only (buttons, labels, legal pages). Your own
  * content (name, slogan, about, projects, services, poems) lives in /content.
  */
 const he = {
   meta: {
-    siteName: '{name} | מפתח Full-Stack וכותב',
+    siteName: '{name} | מפתח Full-Stack',
     home: {
-      title: '{name} | מפתח Full-Stack, קופירייטר ומשורר',
+      title: '{name} | מפתח Full-Stack ו-Backend',
       description:
-        'האתר של {name}: מפתח Full-Stack ב-TypeScript, Node.js, React ו-Python. פרויקטים נבחרים, שירותי פיתוח, קופירייטינג וכתיבה יצירתית, ויצירת קשר.',
+        'האתר של {name}: מפתח Full-Stack ב-TypeScript, Node.js, React ו-Python, עם ניסיון במערכות Backend גדולות. פרויקטים נבחרים, שירותי פיתוח ויצירת קשר.',
     },
     projects: {
       title: 'פרויקטים | {name}',
-      description: 'הפרויקטים של {name}: אפליקציות ווב, מיקרו-שירותים, פונקציות ענן, אפליקציות דסקטופ ופלאגינים, עם קוד פתוח ב-GitHub.',
+      description: 'הפרויקטים של {name}: אפליקציות ווב, מערכות צד שרת, אפליקציית דסקטופ ופלאגינים, עם קוד פתוח ב-GitHub.',
     },
     services: {
-      title: 'שירותים: פיתוח, קופירייטינג ושירה | {name}',
-      description: 'פיתוח אתרים ומערכות, קופירייטינג בעברית ובאנגלית, ושירים בהזמנה לאירועים ולמותגים. דוגמאות ויצירת קשר.',
+      title: 'שירותים: פיתוח אתרים ומערכות | {name}',
+      description: 'פיתוח אתרים, אפליקציות ווב ומערכות צד שרת מקצה לקצה, ממשקי API ואוטומציות.',
     },
     contact: {
       title: 'יצירת קשר | {name}',
-      description: 'רוצים לעבוד יחד על פרויקט פיתוח, טקסט או שיר? השאירו הודעה ואחזור אליכם.',
+      description: 'רוצים לעבוד יחד על פרויקט פיתוח או משרה? השאירו הודעה ואחזור אליכם.',
     },
     privacy: {
       title: 'מדיניות פרטיות | {name}',
@@ -60,21 +60,23 @@ const he = {
   },
   home: {
     featuredTitle: 'פרויקטים נבחרים',
-    featuredIntro: 'מבחר מהעבודות הגדולות שלי: מערכות מלאות מקצה לקצה, שירותים בענן וכמה פרויקטים בשביל הכיף.',
+    featuredIntro: 'מבחר מהעבודות הגדולות שלי: מערכות מלאות מקצה לקצה, אפליקציית דסקטופ וכמה פרויקטים בשביל הכיף.',
     allProjects: 'לכל הפרויקטים',
+    experienceTitle: 'ניסיון',
     skillsTitle: 'ארגז הכלים',
     aboutTitle: 'קצת עליי',
-    servicesTitle: 'לא רק קוד',
-    servicesBody: 'מעבר לפיתוח אני כותב: קופירייטינג לאתרים ולמותגים, ושירים בהזמנה לרגעים שחשוב להגיד בהם משהו נכון.',
+    cv: 'להורדת קורות החיים (PDF, באנגלית)',
+    servicesTitle: 'צריכים אתר או מערכת?',
+    servicesBody: 'אתרים, אפליקציות ווב ומערכות צד שרת מקצה לקצה, מהרעיון ועד לאוויר.',
     servicesCta: 'לשירותים',
     contactTitle: 'יש לכם רעיון?',
-    contactBody: 'פרויקט, משרה, טקסט או שיר: אשמח לשמוע.',
+    contactBody: 'פרויקט או משרה: אשמח לשמוע.',
   },
   projects: {
     title: 'פרויקטים',
     intro: 'הפרויקטים שלי, מאפליקציות מלאות בפרודקשן ועד ניסויים קטנים. הקוד של כולם פתוח ב-GitHub.',
     filterLabel: 'סינון לפי סוג',
-    filters: { all: 'הכול', web: 'ווב', backend: 'Backend וענן', desktop: 'דסקטופ', fun: 'פלאגינים וכלים' },
+    filters: { all: 'הכול', web: 'ווב', backend: 'Backend', desktop: 'דסקטופ', fun: 'פלאגינים וכלים' },
     showing: (n: number) => `מוצגים ${n} פרויקטים`,
     details: 'לפרטים',
     detailsAbout: (title: string) => `לפרטים על ${title}`,
@@ -85,7 +87,7 @@ const he = {
     statusLabel: 'סטטוס',
     status: { live: 'באוויר', beta: 'בטא', archived: 'בארכיון', exercise: 'תרגיל בית' },
     moreTitle: 'עוד ב-GitHub',
-    moreIntro: 'מאגרים קטנים יותר, משחקים ותרגילים.',
+    moreIntro: 'מאגרים קטנים יותר ומשחקים.',
     back: 'חזרה לכל הפרויקטים',
     otherProjects: 'פרויקטים נוספים',
     newTab: '(נפתח בלשונית חדשה)',
@@ -93,22 +95,19 @@ const he = {
   },
   services: {
     title: 'שירותים',
-    intro: 'קוד ומילים. אפשר להזמין כל אחד מהשירותים בנפרד, או לשלב אותם, למשל אתר חדש עם הטקסטים שלו.',
-    poetryTitle: 'מהמחברת',
-    poetryIntro: 'כמה דוגמאות מהכתיבה שלי.',
-    placeholder: 'טקסט לדוגמה, יוחלף בשיר אמיתי',
-    ctaTitle: 'רוצים טקסט או שיר?',
+    intro: 'מהרעיון ועד לאוויר: אתר, אפליקציה או מערכת צד שרת, עם קוד נקי שקל להמשיך לפתח.',
+    ctaTitle: 'יש לכם פרויקט?',
     ctaBody: 'ספרו לי על מה מדובר, למי זה מיועד ומתי צריך, ואחזור אליכם עם הצעה.',
     cta: 'לטופס יצירת קשר',
   },
   contact: {
     title: 'יצירת קשר',
-    intro: 'אפשר לכתוב לי על פרויקט, משרה, טקסט או שיר. אני משתדל לענות תוך יומיים.',
+    intro: 'אפשר לכתוב לי על פרויקט או משרה. אני משתדל לענות תוך יומיים.',
     formTitle: 'שליחת הודעה',
     name: 'שם מלא',
     email: 'אימייל',
     subject: 'נושא',
-    subjectOptions: ['פרויקט פיתוח', 'הצעת עבודה', 'קופירייטינג', 'שיר בהזמנה', 'אחר'],
+    subjectOptions: ['פרויקט פיתוח', 'הצעת עבודה', 'אחר'],
     subjectPlaceholder: 'בחרו נושא (לא חובה)',
     message: 'הודעה',
     required: 'שדה חובה',
@@ -128,6 +127,7 @@ const he = {
       generic: 'משהו השתבש בשליחה. נסו שוב מאוחר יותר, או פנו אליי דרך GitHub.',
     },
     otherTitle: 'דרכים נוספות',
+    cv: 'להורדת קורות החיים (PDF, באנגלית)',
     github: 'GitHub',
     linkedin: 'LinkedIn',
   },
@@ -146,7 +146,7 @@ const he = {
     statement: 'להצהרת הנגישות',
   },
   footer: {
-    tagline: 'פיתוח, קופירייטינג ושירה.',
+    tagline: 'פיתוח אתרים ומערכות.',
     rights: 'כל הזכויות שמורות.',
     privacy: 'מדיניות פרטיות',
     accessibility: 'הצהרת נגישות',
@@ -214,7 +214,7 @@ const he = {
           'טופס עם תוויות, הודעות שגיאה מפורטות ועדכונים שמוקראים לקוראי מסך.',
           'כיבוד ההגדרה "הפחתת תנועה" של מערכת ההפעלה.',
           'תפריט נגישות מובנה: הגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים, גופן קריא ועצירת אנימציות. ללא תוסף חיצוני.',
-          'תמיכה בעברית מימין לשמאל, ובאנגלית ובספרדית משמאל לימין, עם הגדרת שפה נכונה לכל דף.',
+          'תמיכה בעברית מימין לשמאל ובאנגלית משמאל לימין, עם הגדרת שפה נכונה לכל דף.',
         ],
       },
       {
