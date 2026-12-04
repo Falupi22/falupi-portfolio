@@ -34,6 +34,8 @@ export interface Project {
   year: number;
   repo: string;
   live?: string;
+  /** Where to download or install the app, such as a GitHub release page. */
+  download?: string;
   categories: Category[];
   stack: string[];
   icon: CoverIcon;
@@ -197,6 +199,7 @@ export const projects: Project[] = Object.entries(projectFiles)
       year: Number(text(o.year, F, 'year')),
       repo: url(o.repo, F, 'repo'),
       live: url(o.live, F, 'live', true) || undefined,
+      download: url(o.download, F, 'download', true) || undefined,
       categories: list(o.categories, F, 'categories').map((c, i) => oneOf(c, CATEGORIES, F, `categories[${i + 1}]`)),
       stack: texts(o.stack, F, 'stack'),
       icon: oneOf(o.icon ?? 'puzzle', ICONS, F, 'icon'),

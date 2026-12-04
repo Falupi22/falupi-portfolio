@@ -80,6 +80,7 @@ const en: Dict = {
     detailsAbout: (title: string) => `Details about ${title}`,
     source: 'Source code',
     live: 'Live site',
+    download: 'Download',
     stack: 'Tech stack',
     highlights: 'Highlights',
     statusLabel: 'Status',

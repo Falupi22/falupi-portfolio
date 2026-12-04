@@ -84,6 +84,7 @@ const he = {
     detailsAbout: (title: string) => `לפרטים על ${title}`,
     source: 'קוד מקור',
     live: 'לאתר החי',
+    download: 'להורדה',
     stack: 'טכנולוגיות',
     highlights: 'עיקרי הפרויקט',
     statusLabel: 'סטטוס',

@@ -75,6 +75,11 @@ export function ProjectDetail() {
                   {t.projects.live}
                 </ExternalLink>
               )}
+              {project.download && (
+                <ExternalLink className={project.live ? 'btn btn-ghost' : 'btn btn-primary'} href={project.download}>
+                  {t.projects.download}
+                </ExternalLink>
+              )}
               <ExternalLink className="btn btn-ghost" href={project.repo}>
                 <Icon name="github" className="icon icon-sm" />
                 {t.projects.source}
