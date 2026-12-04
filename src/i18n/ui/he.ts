@@ -65,6 +65,7 @@ const he = {
     experienceTitle: 'ניסיון',
     skillsTitle: 'ארגז הכלים',
     aboutTitle: 'קצת עליי',
+    languagesTitle: 'שפות',
     cv: 'להורדת קורות החיים (PDF, באנגלית)',
     servicesTitle: 'צריכים אתר או מערכת?',
     servicesBody: 'אתרים, אפליקציות ווב ומערכות צד שרת מקצה לקצה, מהרעיון ועד לאוויר.',

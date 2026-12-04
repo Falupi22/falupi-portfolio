@@ -188,6 +188,21 @@ export function Home() {
                   {p}
                 </p>
               ))}
+              {profile.spoken.length > 0 && (
+                <div className="spoken">
+                  <h3 className="eyebrow">{t.home.languagesTitle}</h3>
+                  <dl className="spoken-list">
+                    {profile.spoken.map((l) => (
+                      <div key={l.en.name} className="spoken-item">
+                        <dt>
+                          {l[lang].name} <span className="spoken-level">{l[lang].level}</span>
+                        </dt>
+                        <dd>{l[lang].note}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
               <a className="btn btn-primary cv-link" href={site.cv} download type="application/pdf" hrefLang="en">
                 <Icon name="download" /> {t.home.cv}
               </a>

@@ -56,6 +56,7 @@ export interface Profile {
     summary: PerLang<string>;
     items: { time: PerLang<string>; text: PerLang<{ title: string; body: string }> }[];
   };
+  spoken: PerLang<{ name: string; level: string; note: string }>[];
   skills: { title: PerLang<string>; items: string[] }[];
   ticker: string[];
 }
@@ -164,6 +165,12 @@ export const profile: Profile = {
       }),
     };
   })(),
+  spoken: (p.spoken === undefined ? [] : list(p.spoken, PF, 'spoken')).map((x, i) =>
+    perLang(x, PF, `spoken[${i + 1}]`, (v, k) => {
+      const o = obj(v, PF, k);
+      return { name: text(o.name, PF, `${k}.name`), level: text(o.level, PF, `${k}.level`), note: text(o.note, PF, `${k}.note`) };
+    }),
+  ),
   ticker: p.ticker === undefined ? [] : texts(p.ticker, PF, 'ticker'),
 };
 

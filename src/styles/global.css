@@ -1160,6 +1160,36 @@ main:focus {
   color: var(--muted);
 }
 
+.spoken {
+  margin: 28px 0 24px;
+}
+.spoken-list {
+  margin: 0;
+  border-top: 1px solid var(--ink);
+}
+.spoken-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.spoken-item dt {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.spoken-level {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--blue);
+  margin-inline-start: 0.5em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.spoken-item dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
 /* ---------- Blue band (services teaser, CTAs) ---------- */
 .band {
   background: var(--blue);

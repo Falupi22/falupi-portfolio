@@ -68,6 +68,15 @@ experience:
         title: Distributed microservice systems
         body: Desktop and server apps in C#/.NET, Python and Node.js, React web clients, MongoDB and SQL, and networking down to TCP, UDP and multicast.
 
+# Spoken languages, shown in the "About me" section. In order.
+spoken:
+  - he: { name: עברית, level: שפת אם, note: השפה שבה אני חושב, כותב ועובד כל יום, מול לקוחות ומול צוותים. }
+    en: { name: Hebrew, level: Native, note: The language I think, write and work in every day, with clients and with teams. }
+  - he: { name: אנגלית, level: שוטפת, note: 'עבודה יומיומית באנגלית: תיעוד טכני, Code Review, פגישות וכתיבה מקצועית.' }
+    en: { name: English, level: Fluent, note: 'Day-to-day professional English: technical docs, code reviews, meetings and written communication.' }
+  - he: { name: ספרדית, level: בינונית, note: נרכשה במהלך כ-9 חודשי טיול באמריקה הלטינית. שיחה יומיומית בנוחות, ואוצר המילים המקצועי עוד בבנייה. }
+    en: { name: Spanish, level: Intermediate, note: Picked up during about 9 months of travel across Latin America. Comfortable in everyday conversation, still building professional vocabulary. }
+
 # The "Toolbox" section. Tool names are not translated.
 # Order inside each group (first = shown first):
 #   1. Skills from the CV, by job (Tech Lead 2026 → Netnut → Military Intelligence 2019-23)

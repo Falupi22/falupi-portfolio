@@ -61,6 +61,7 @@ const en: Dict = {
     experienceTitle: 'Experience',
     skillsTitle: 'Toolbox',
     aboutTitle: 'About me',
+    languagesTitle: 'Languages',
     cv: 'Download my CV (PDF)',
     servicesTitle: 'Need a website or a system?',
     servicesBody: 'Websites, web apps and back-end systems, end to end, from the idea to production.',
