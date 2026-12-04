@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import type { Project } from '../content';
 import { useI18n } from '../i18n';
+import { ExternalLink } from './ExternalLink';
 import { Icon } from './Icon';
 import { ProjectCover } from './ProjectCover';
 
 /**
  * One line of the project index: number, title, tagline, stack, year and a
  * thumbnail. The whole row is clickable (the title link is stretched over it),
- * but there is only one link per row for keyboard and screen-reader users.
+ * plus a link to the live site when the project has one (it sits above the stretched link).
  */
 export function ProjectRow({ project, index, headingLevel = 3 }: { project: Project; index: number; headingLevel?: 2 | 3 }) {
   const { lang, t, to } = useI18n();
@@ -36,6 +37,11 @@ export function ProjectRow({ project, index, headingLevel = 3 }: { project: Proj
       <div className="row-meta">
         {project.status && <span className={`badge badge-${project.status}`}>{t.projects.status[project.status]}</span>}
         <span className="mono">{project.year}</span>
+        {project.live && (
+          <ExternalLink className="row-live" href={project.live}>
+            <span dir="ltr">{new URL(project.live).hostname}</span>
+          </ExternalLink>
+        )}
       </div>
       <ProjectCover project={project} className="row-thumb" />
       <span className="row-arrow" aria-hidden="true">
