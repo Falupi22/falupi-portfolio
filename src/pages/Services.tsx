@@ -36,11 +36,13 @@ export function Services() {
                     {st.note}
                   </p>
                 )}
-                <ul className="dash-list">
-                  {st.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+                {st.points.length > 0 && (
+                  <ul className="dash-list">
+                    {st.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                )}
                 {st.links.length > 0 && (
                   <div className="service-links">
                     <h3>{st.linksTitle}</h3>
