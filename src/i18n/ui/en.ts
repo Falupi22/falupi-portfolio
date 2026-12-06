@@ -93,6 +93,7 @@ const en: Dict = {
     year: 'Year',
   },
   services: {
+    experimental: 'Experimental',
     title: 'Services',
     intro: 'From the idea to production: a website, an app or a back-end system, with clean code that is easy to keep building on.',
     ctaTitle: 'Got a project?',

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { services } from '../content';
 import { useI18n } from '../i18n';
 import { Icon } from '../components/Icon';
+import { ExternalLink } from '../components/ExternalLink';
 import { PageHeader } from '../components/PageHeader';
 
 export function Services() {
@@ -24,12 +25,35 @@ export function Services() {
                   </span>
                 </div>
                 <h2 className="service-title">{st.title}</h2>
+                {s.experimental && (
+                  <p className="service-flags">
+                    <span className="badge badge-exercise">{t.services.experimental}</span>
+                  </p>
+                )}
                 <p>{st.body}</p>
+                {st.note && (
+                  <p className="service-note">
+                    {st.note}
+                  </p>
+                )}
                 <ul className="dash-list">
                   {st.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
+                {st.links.length > 0 && (
+                  <div className="service-links">
+                    <h3>{st.linksTitle}</h3>
+                    <ul>
+                      {st.links.map((l) => (
+                        <li key={l.url}>
+                          <ExternalLink href={l.url}>{l.title}</ExternalLink>
+                          <span className="service-year">{l.year}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </article>
             );
           })}

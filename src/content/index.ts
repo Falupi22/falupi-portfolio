@@ -66,7 +66,18 @@ export interface Profile {
 export interface Service {
   id: string;
   icon: 'code' | 'pen' | 'feather';
-  text: PerLang<{ title: string; body: string; points: string[] }>;
+  /** Shows an "Experimental" badge. */
+  experimental: boolean;
+  text: PerLang<{
+    title: string;
+    body: string;
+    points: string[];
+    /** Optional extra line, e.g. a language limitation. */
+    note?: string;
+    /** Optional samples of published work. */
+    linksTitle?: string;
+    links: { title: string; year: string; url: string }[];
+  }>;
 }
 
 export interface MoreRepo {
@@ -237,9 +248,24 @@ export const services: Service[] = list(servicesYml, SF, '(file)').map((s, i) =>
   return {
     id,
     icon: oneOf(o.icon ?? 'code', ['code', 'pen', 'feather'] as const, SF, `${id}: icon`),
+    experimental: o.experimental === true,
     text: perLang(o, SF, id, (x, k) => {
       const t = obj(x, SF, k);
-      return { title: text(t.title, SF, `${k}.title`), body: text(t.body, SF, `${k}.body`), points: texts(t.points, SF, `${k}.points`) };
+      const links = t.links === undefined ? [] : list(t.links, SF, `${k}.links`);
+      return {
+        title: text(t.title, SF, `${k}.title`),
+        body: text(t.body, SF, `${k}.body`),
+        points: texts(t.points, SF, `${k}.points`),
+        note: text(t.note, SF, `${k}.note`, true) || undefined,
+        linksTitle: text(t.linksTitle, SF, `${k}.linksTitle`, true) || undefined,
+        links: links.map((l, j) => {
+          const lo = obj(l, SF, `${k}.links[${j + 1}]`);
+          const lk = `${k}.links[${j + 1}]`;
+          const u = text(lo.url, SF, `${lk}.url`);
+          if (!/^(https:\/\/|\/[^/])/.test(u)) fail(SF, `"${lk}.url" must start with https:// or be a site path like /art/file.pdf`);
+          return { title: text(lo.title, SF, `${lk}.title`), year: text(lo.year, SF, `${lk}.year`), url: u };
+        }),
+      };
     }),
   };
 });

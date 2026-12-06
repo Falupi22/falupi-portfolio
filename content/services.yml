@@ -19,3 +19,48 @@
       - Back ends in Node.js and Python
       - Databases, real-time updates and hosting
       - Fast, accessible, SEO-friendly websites
+
+# Experimental service. `experimental: true` shows an "Experimental" badge.
+# `note` is an extra line shown on the card (here: the language limitation).
+# `links` are samples of published work. A local file must be copied into public/ first.
+- id: copywriting
+  icon: feather
+  experimental: true
+  he:
+    title: כתיבה וקופירייטינג
+    body: שירה, ספוקן וורד וטקסטים יצירתיים. השירות ניסיוני, ובינתיים אני מציע אותו כדי לבדוק אם יש בו עניין.
+    note: השירות זמין בעברית בלבד, בשלב זה.
+    points:
+      - שירה וספוקן וורד
+      - טקסטים לאתרים ולמותגים
+      - עריכה וליטוש של טקסטים קיימים
+    linksTitle: מעט מהכתיבה שלי
+    links:
+      - title: ספוקן וורד במוטיב מטריס
+        year: 2024
+        url: https://motiv-magazine.co.il/wp-content/uploads/2024/01/MM12024.pdf
+      - title: שירה בסלונט
+        year: 2024
+        url: https://salonet.org.il/%d7%a0%d7%91%d7%99%d7%90-%d7%96%d7%a2%d7%9d/
+      - title: שירה במוטיב בקטנה
+        year: 2025
+        url: /art/motiv-baktana-2025.pdf
+  en:
+    title: Copywriting
+    body: Poetry, spoken word and creative texts. This service is experimental, and I am offering it to see if there is interest.
+    note: Hebrew only for now.
+    points:
+      - Poetry and spoken word
+      - Copy for websites and brands
+      - Editing and polishing existing texts
+    linksTitle: A little of my writing (in Hebrew)
+    links:
+      - title: Spoken word in Motiv Matris
+        year: 2024
+        url: https://motiv-magazine.co.il/wp-content/uploads/2024/01/MM12024.pdf
+      - title: Poetry in Salonet
+        year: 2024
+        url: https://salonet.org.il/%d7%a0%d7%91%d7%99%d7%90-%d7%96%d7%a2%d7%9d/
+      - title: Poetry in Motiv Baktana
+        year: 2025
+        url: /art/motiv-baktana-2025.pdf
