@@ -17,7 +17,7 @@ photo: me.png
 
 links:
   github: https://github.com/Falupi22
-  linkedin: ''   # full URL, or '' to hide
+  linkedin: https://www.linkedin.com/in/tal-frumkin-402aa026a   # full URL, or '' to hide
 
 # The big headline on the home page. Each item is one line on screen.
 slogan:
