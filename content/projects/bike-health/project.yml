@@ -9,7 +9,7 @@ status: beta
 year: 2026
 repo: https://github.com/Falupi22/trek-strava
 live: https://trek-strava-ui-production.up.railway.app/
-# categories (for the filter): web | backend | desktop | fun
+# categories (for the filter): web | backend | desktop | plugins
 categories:
   - web
   - backend

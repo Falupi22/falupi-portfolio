@@ -6,7 +6,7 @@ import { PageHeader } from '../components/PageHeader';
 import { ProjectRow } from '../components/ProjectRow';
 import { SectionHead } from '../components/SectionHead';
 
-const FILTERS: ('all' | Category)[] = ['all', 'web', 'backend', 'desktop', 'fun'];
+const FILTERS: ('all' | Category)[] = ['all', 'web', 'backend', 'desktop', 'plugins'];
 
 export function Projects() {
   const { lang, t } = useI18n();

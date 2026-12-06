@@ -9,11 +9,10 @@ status: beta
 year: 2026
 repo: https://github.com/Falupi22/playhub
 live: https://playhub-tf.up.railway.app/
-# categories (for the filter): web | backend | desktop | fun
+# categories (for the filter): web | backend | desktop | plugins
 categories:
   - web
   - backend
-  - fun
 stack:
   - C# / .NET 8
   - ASP.NET Core SignalR

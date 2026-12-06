@@ -78,7 +78,7 @@ const he = {
     title: 'פרויקטים',
     intro: 'הפרויקטים שלי, מאפליקציות מלאות בפרודקשן ועד ניסויים קטנים. הקוד של כולם פתוח ב-GitHub.',
     filterLabel: 'סינון לפי סוג',
-    filters: { all: 'הכול', web: 'ווב', backend: 'Backend', desktop: 'דסקטופ', fun: 'פלאגינים וכלים' },
+    filters: { all: 'הכול', web: 'ווב', backend: 'Backend', desktop: 'דסקטופ', plugins: 'פלאגינים וכלים' },
     showing: (n: number) => `מוצגים ${n} פרויקטים`,
     details: 'לפרטים',
     detailsAbout: (title: string) => `לפרטים על ${title}`,

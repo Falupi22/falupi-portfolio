@@ -15,7 +15,7 @@ import moreReposYml from '../../content/more-repos.yml';
 /* ---------------------------------------------------------------- types */
 
 export type PerLang<T> = Record<Lang, T>;
-export type Category = 'web' | 'backend' | 'desktop' | 'fun';
+export type Category = 'web' | 'backend' | 'desktop' | 'plugins';
 export type Status = 'live' | 'beta' | 'archived' | 'exercise';
 export type CoverIcon = 'bike' | 'alert' | 'calendar' | 'chart' | 'cloud' | 'wifi' | 'cube' | 'puzzle';
 
@@ -190,7 +190,7 @@ export const profile: Profile = {
 /* ------------------------------------------------------------ projects */
 
 const STATUSES = ['live', 'beta', 'archived', 'exercise'] as const;
-const CATEGORIES = ['web', 'backend', 'desktop', 'fun'] as const;
+const CATEGORIES = ['web', 'backend', 'desktop', 'plugins'] as const;
 const ICONS = ['bike', 'alert', 'calendar', 'chart', 'cloud', 'wifi', 'cube', 'puzzle'] as const;
 
 export const projects: Project[] = Object.entries(projectFiles)

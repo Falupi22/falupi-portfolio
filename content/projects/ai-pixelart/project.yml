@@ -6,9 +6,9 @@ order: 4
 featured: true
 year: 2024
 repo: https://github.com/Falupi22/ai-pixelart-mc-plugin
-# categories (for the filter): web | backend | desktop | fun
+# categories (for the filter): web | backend | desktop | plugins
 categories:
-  - fun
+  - plugins
 stack:
   - Java
   - OpenAI API

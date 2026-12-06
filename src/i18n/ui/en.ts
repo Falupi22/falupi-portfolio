@@ -74,7 +74,7 @@ const en: Dict = {
     title: 'Projects',
     intro: 'My projects, from complete apps in production to small experiments. All of them are open source on GitHub.',
     filterLabel: 'Filter by type',
-    filters: { all: 'All', web: 'Web', backend: 'Backend', desktop: 'Desktop', fun: 'Plugins & tools' },
+    filters: { all: 'All', web: 'Web', backend: 'Backend', desktop: 'Desktop', plugins: 'Plugins & tools' },
     showing: (n: number) => `Showing ${n} projects`,
     details: 'Details',
     detailsAbout: (title: string) => `Details about ${title}`,
