@@ -95,7 +95,7 @@ const en: Dict = {
   services: {
     experimental: 'Experimental',
     title: 'Services',
-    intro: 'From the idea to production: a website, an app or a back-end system, with clean code that is easy to keep building on. But hey, there's more!',
+    intro: 'From the idea to production: a website, an app or a back-end system, with clean code that is easy to keep building on. But hey, there\'s more!',
     ctaTitle: 'Got a project?',
     ctaBody: 'Tell me what it is about, who it is for and when you need it, and I will get back to you with an offer.',
     cta: 'Go to the contact form',
