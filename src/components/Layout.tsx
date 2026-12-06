@@ -12,9 +12,9 @@ import { Header } from './Header';
 /** Reveal-on-scroll: elements with .reveal fade in once when they enter the viewport. */
 function useReveal(key: string) {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll('.reveal:not(.is-visible)'));
+    const pending = () => Array.from(document.querySelectorAll('.reveal:not(.is-visible)'));
     if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-visible'));
+      pending().forEach((el) => el.classList.add('is-visible'));
       return;
     }
     const io = new IntersectionObserver(
@@ -28,8 +28,16 @@ function useReveal(key: string) {
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    // observe() is a no-op for elements that are already observed.
+    const scan = () => pending().forEach((el) => io.observe(el));
+    scan();
+    // Content added without a page change (e.g. the project filter) must be revealed too.
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      mo.disconnect();
+      io.disconnect();
+    };
   }, [key]);
 }
 
