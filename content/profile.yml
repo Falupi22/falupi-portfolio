@@ -51,10 +51,10 @@ experience:
     - time: { he: 2026 · 4 חודשים, en: 2026 · 4 months }
       he:
         title: מוביל טכני, מערכת סטרימינג קריטית
-        body: תכנון ובנייה של מערכת סטרימינג בזמן אמת למשימות קריטיות, עם FastAPI, Socket.IO ו-Protobuf.
+        body: תכנון ובנייה של מערכת סטרימינג בזמן אמת למשימות קריטיות, עם FastAPI, WebSockets ו-Protobuf.
       en:
         title: Tech lead, mission-critical streaming system
-        body: Planned and built a real-time, mission-critical streaming system with FastAPI, Socket.IO and Protobuf.
+        body: Planned and built a real-time, mission-critical streaming system with FastAPI, WebSockets and Protobuf.
     - time: { he: 2025–2026 · שנה, en: 2025–2026 · 1 year }
       he:
         title: פלטפורמת סטרימינג קבצים בהיקף של פטה-בייטים
@@ -90,13 +90,13 @@ skills:
   - title: { he: Frontend, en: Frontend }
     items: [React, TypeScript, MUI, Zustand, Chakra UI, Tailwind CSS]
   - title: { he: Backend, en: Backend }
-    items: [FastAPI, Python, Socket.IO, Protobuf, Nest.js, C# / .NET, Node.js, TCP / UDP, Express, Java]
+    items: [FastAPI, Python, WebSockets, Protobuf, Nest.js, C# / .NET, Node.js, TCP / UDP, Socket.IO, Express, Java]
   - title: { he: נתונים והודעות, en: Data & messaging }
     items: [Kafka, RabbitMQ, Redis, Elasticsearch, MySQL, MongoDB, MSSQL, Firebase]
   - title: { he: ענן ו-DevOps, en: Cloud & DevOps }
-    items: [Kubernetes, Helm, CI/CD, S3, Docker, Railway]
+    items: [Kubernetes, Helm, Argo CD, CI/CD, S3, Docker, Railway]
   - title: { he: כלים ו-AI, en: Tools & AI }
-    items: [Grafana, Kibana, Cursor, Claude & GPT, Wireshark, Git, Postman]
+    items: [Grafana, Prometheus, Kibana, Cursor, Claude & GPT, Wireshark, Git, Postman]
 
 # Words that scroll across the strip under the headline.
 ticker: [TypeScript, React, Node.js, Nest.js, Python, FastAPI, C# / .NET, MSSQL, MongoDB, Redis, Kafka, RabbitMQ, Kubernetes, Docker]
