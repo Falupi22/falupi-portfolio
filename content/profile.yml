@@ -65,10 +65,10 @@ experience:
     - time: { he: 2019–2023 · כ-4 שנים, en: 2019–2023 · ~4 years }
       he:
         title: מערכות מבוזרות של מיקרו-שירותים
-        body: אפליקציות דסקטופ ושרת ב-C#/.NET, Python ו-Node.js, ממשקי ווב ב-React, MongoDB ו-SQL, ותקשורת ברמת TCP, UDP ו-Multicast.
+        body: אפליקציות דסקטופ ושרת ב-C#/.NET, Python ו-Node.js, ממשקי ווב ב-React, MongoDB ו-MSSQL, ותקשורת ברמת TCP, UDP ו-Multicast.
       en:
         title: Distributed microservice systems
-        body: Desktop and server apps in C#/.NET, Python and Node.js, React web clients, MongoDB and SQL, and networking down to TCP, UDP and multicast.
+        body: Desktop and server apps in C#/.NET, Python and Node.js, React web clients, MongoDB and MSSQL, and networking down to TCP, UDP and multicast.
 
 # Spoken languages, shown in the "About me" section. In order.
 spoken:
