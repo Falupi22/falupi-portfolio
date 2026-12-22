@@ -65,7 +65,7 @@ export interface Profile {
 
 export interface Service {
   id: string;
-  icon: 'code' | 'pen' | 'feather';
+  icon: 'code' | 'pen' | 'feather' | 'spark';
   /** Shows an "Experimental" badge. */
   experimental: boolean;
   text: PerLang<{
@@ -247,7 +247,7 @@ export const services: Service[] = list(servicesYml, SF, '(file)').map((s, i) =>
   const id = text(o.id, SF, `item ${i + 1}: id`);
   return {
     id,
-    icon: oneOf(o.icon ?? 'code', ['code', 'pen', 'feather'] as const, SF, `${id}: icon`),
+    icon: oneOf(o.icon ?? 'code', ['code', 'pen', 'feather', 'spark'] as const, SF, `${id}: icon`),
     experimental: o.experimental === true,
     text: perLang(o, SF, id, (x, k) => {
       const t = obj(x, SF, k);

@@ -29,8 +29,8 @@ roles:
   en: [Full-stack developer, Backend builder, Tech lead]
 # PERSONALIZE: one or two sentences under the headline.
 intro:
-  he: אתם מביאים את הרעיון, אני מביא אותו לאוויר. אתרים, מערכות צד שרת ואוטומציות ב-TypeScript, Node.js, React ו-Python.
-  en: You bring the idea, I take it to production. Websites, back-end systems and automations in TypeScript, Node.js, React and Python.
+  he: אתם מביאים את הרעיון, אני מביא אותו לאוויר. אייג'נטים לארגונים, אתרים ומערכות צד שרת ב-TypeScript, Node.js, React ו-Python.
+  en: You bring the idea, I take it to production. AI agents for organizations, websites and back-end systems in TypeScript, Node.js, React and Python.
 # PERSONALIZE: the "About me" section. Each item is one paragraph.
 about:
   he:
