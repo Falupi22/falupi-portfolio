@@ -14,8 +14,8 @@ const en: Dict = {
       description: 'Projects by {name}: web apps, back-end systems, a desktop app and plugins, all open source on GitHub.',
     },
     services: {
-      title: 'Services: Web & Software Development | {name}',
-      description: 'End-to-end websites, web apps and back-end systems, APIs and automations.',
+      title: 'Services: AI Agents & Software Development | {name}',
+      description: 'AI agents for organizations, plus end-to-end websites and back-end systems.',
     },
     contact: {
       title: 'Contact | {name}',
@@ -95,7 +95,7 @@ const en: Dict = {
   services: {
     experimental: 'Experimental',
     title: 'Services',
-    intro: 'From the idea to production: a website, an app or a back-end system, with clean code that is easy to keep building on. But hey, there\'s more!',
+    intro: 'From the idea to production: an AI agent, a website, an app or a back-end system, with clean code that is easy to keep building on. But hey, there\'s more!',
     ctaTitle: 'Got a project?',
     ctaBody: 'Tell me what it is about, who it is for and when you need it, and I will get back to you with an offer.',
     cta: 'Go to the contact form',

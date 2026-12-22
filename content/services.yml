@@ -1,5 +1,24 @@
 # The services shown on the Services page, in order.
-# icon: code | pen | feather
+# icon: code | pen | feather | spark
+
+- id: agents
+  icon: spark
+  he:
+    title: הטמעת אייג'נטים בארגונים
+    body: אני בונה אייג'נטים שעושים בשבילכם עבודה ידנית שחוזרת על עצמה, ומחבר אותם למערכות שכבר יש לכם. מתחילים בתהליך אחד, ומרחיבים כשרואים שזה עובד.
+    points:
+      - מיפוי תהליכים ללא עלות
+      - בוטים לוואטסאפ ולמייל
+      - סיכום אוטומטי של מסמכים ודוחות
+      - חיבור בין מערכות בלי עבודה ידנית
+  en:
+    title: AI agents for organizations
+    body: I build agents that take repetitive manual work off your hands, connected to the systems you already use. We start with one process and expand once it works.
+    points:
+      - A free process-mapping call
+      - WhatsApp and email bots
+      - Automatic summaries of documents and reports
+      - Connecting your systems with no manual work
 
 - id: dev
   icon: code
