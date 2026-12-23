@@ -1,0 +1,44 @@
+# Project page: /<lang>/projects/agent-team/  (the folder name is the URL)
+# Field guide: content/README.md
+
+# Position in lists (1 = first). featured: true = also on the home page.
+order: 2
+featured: true
+# status: live | beta | archived | exercise  (delete the line for none)
+status: beta
+year: 2026
+repo: https://github.com/Falupi22/agent-team
+# categories (for the filter): web | backend | desktop | plugins
+categories:
+  - web
+  - backend
+stack:
+  - Node.js 22
+  - JavaScript
+  - SQLite (node:sqlite)
+  - Claude Code
+  - Telegram Bot API
+  - Ollama
+cover: cover.jpg
+# Drawn icon used when there is no cover: bike, alert, calendar, chart, cloud, wifi, cube, puzzle
+icon: cube
+he:
+  title: Agent Team
+  tagline: צוות אייג'נטים של Claude Code שעובד אצלך במחשב
+  summary: אפליקציית ווב מקומית לעבודה עם צוות של אייג'נטים, פרויקט אחד בכל פעם. כותבים משימה בשפה רגילה, ומנהל הצוות מחלק אותה למפתח, לבדיקות ולייעוץ משפטי, פיננסי, שיווק, מכירות ולידים. הוא גם מעדכן לוח משימות ויומן יומי ומחזיר תשובה מסודרת. רץ על ההתחברות הקיימת ל-Claude Code, בלי מפתח API ובלי התקנת חבילות.
+  highlights:
+    - חדר צוות - מתייגים כמה אייג'נטים בהודעה אחת (@מפתח, @משפטי), והם עונים במקביל
+    - לוח משימות, סטטוס ויומן יומי בקבצי Markdown, שמנהל הצוות מעדכן בעצמו
+    - טוקנים ועלות משוערת מתחת לכל תשובה, ואיפוס אוטומטי כששיחה מתארכת
+    - הרשאות מוגדרות מראש - עריכת קבצים מותרת, ו-commit, push, מחיקה ופריסה תמיד חסומים
+    - אייג'נטים גם על GPT, Gemini או מודל מקומי, התראות ומשימות מטלגרם, וכל ההודעות במסד SQLite מקומי
+en:
+  title: Agent Team
+  tagline: A team of Claude Code agents that works on your own computer
+  summary: A local web app for working with a team of AI agents, one project at a time. You write a task in plain language, and a team lead hands it to a developer, a test runner and advisors for legal, finance, marketing, sales and leads. It keeps a task board and a daily log, and reports back. It runs on your existing Claude Code login, with no API key and no package install.
+  highlights:
+    - A team room - tag several agents in one message (@developer, @legal) and they answer in parallel
+    - Task board, status and daily log in Markdown files that the team lead keeps up to date
+    - Tokens and an estimated cost under every reply, with an automatic fresh start when a chat gets long
+    - Preset permissions - file edits are allowed, while commit, push, delete and deploy are always blocked
+    - Agents can also run on GPT, Gemini or a local model, with Telegram alerts and tasks, and every message in a local SQLite database
