@@ -17,6 +17,8 @@ stack:
   - JavaScript
   - SQLite (node:sqlite)
   - Claude Code
+  - OpenAI-compatible APIs
+  - Codex CLI / Aider
   - Telegram Bot API
   - Ollama
 cover: cover.jpg
@@ -24,23 +26,27 @@ cover: cover.jpg
 icon: cube
 he:
   title: Agent Team
-  tagline: צוות אייג'נטים של Claude Code שעובד אצלך במחשב
-  summary: אפליקציית ווב מקומית לעבודה עם צוות של אייג'נטים, פרויקט אחד בכל פעם. כותבים משימה בשפה רגילה, ומנהל הצוות מחלק אותה למפתח, לבדיקות ולייעוץ משפטי, פיננסי, שיווק, מכירות ולידים. הוא גם מעדכן לוח משימות ויומן יומי ומחזיר תשובה מסודרת. רץ על ההתחברות הקיימת ל-Claude Code, בלי מפתח API ובלי התקנת חבילות.
+  tagline: צוות אייג'נטים שעובד אצלך במחשב, על כל מודל שתבחר
+  summary: אפליקציית ווב מקומית לעבודה עם צוות של אייג'נטים, פרויקט אחד בכל פעם. כותבים משימה בשפה רגילה, ומנהל הצוות מחלק אותה לאייג'נטים, אוסף מהם את הדיווחים, מעדכן לוח משימות ויומן יומי ומחזיר תשובה מסודרת. כל אייג'נט, כולל מנהל הצוות, רץ על מה שבוחרים - Claude Code, מודל דרך API (GPT, Gemini או מודל מקומי) או תוכנת אייג'נט אחרת כמו Codex CLI או Aider. ההתקנה מתחילה ריקה, ומדריך קצר עוזר לבנות את הצוות.
   highlights:
     - חדר צוות - מתייגים כמה אייג'נטים בהודעה אחת (@מפתח, @משפטי), והם עונים במקביל
     - לוח משימות, סטטוס ויומן יומי בקבצי Markdown, שמנהל הצוות מעדכן בעצמו
-    - בונים את הצוות מתוך האפליקציה - מוסיפים ומוחקים אייג'נטים, ומגדירים לכל אחד סקילים
-    - טוקנים ועלות משוערת מתחת לכל תשובה, ואיפוס אוטומטי כששיחה מתארכת
-    - הרשאות מוגדרות מראש - עריכת קבצים מותרת, ו-commit, push, מחיקה ופריסה תמיד חסומים
-    - אייג'נטים גם על GPT, Gemini או מודל מקומי, התראות ומשימות מטלגרם, וכל ההודעות במסד SQLite מקומי
+    - כל אייג'נט רץ על מה שבוחרים - Claude Code, מודל דרך API או תוכנת אייג'נט אחרת - ואפשר לערבב אותם באותו צוות
+    - מנהל הצוות מחלק עבודה בתדריכים קצרים (@developer ...), והאפליקציה מחזירה אליו את הדיווחים
+    - התקנה ריקה עם מדריך הגדרה - בוחרים מנהל צוות, מוסיפים צוות מוכן או אייג'נטים משלך, ומוחקים או מגדירים סקילים מתוך האפליקציה
+    - טוקנים מתחת לכל תשובה (ועלות משוערת ב-Claude Code), ואיפוס אוטומטי כששיחה מתארכת
+    - הרשאות מוגדרות מראש - עריכת קבצים מותרת, ו-commit, push, מחיקה ופריסה חסומים לאייג'נטים של Claude Code ושל API
+    - התראות ומשימות מטלגרם, וכל ההודעות במסד SQLite מקומי
 en:
   title: Agent Team
-  tagline: A team of Claude Code agents that works on your own computer
-  summary: A local web app for working with a team of AI agents, one project at a time. You write a task in plain language, and a team lead hands it to a developer, a test runner and advisors for legal, finance, marketing, sales and leads. It keeps a task board and a daily log, and reports back. It runs on your existing Claude Code login, with no API key and no package install.
+  tagline: A team of AI agents on your own computer, on any model you choose
+  summary: A local web app for working with a team of AI agents, one project at a time. You write a task in plain language, and a team lead hands it out to the agents, collects their reports, keeps a task board and a daily log, and reports back. Every agent, the team lead included, runs on what you choose - Claude Code, a model over an API (GPT, Gemini or a local model), or another agent CLI such as Codex CLI or Aider. It starts empty, and a short tutorial helps you build the team.
   highlights:
     - A team room - tag several agents in one message (@developer, @legal) and they answer in parallel
     - Task board, status and daily log in Markdown files that the team lead keeps up to date
-    - Build the team inside the app - add and remove agents, and choose the skills each one uses
-    - Tokens and an estimated cost under every reply, with an automatic fresh start when a chat gets long
-    - Preset permissions - file edits are allowed, while commit, push, delete and deploy are always blocked
-    - Agents can also run on GPT, Gemini or a local model, with Telegram alerts and tasks, and every message in a local SQLite database
+    - Every agent runs on what you choose - Claude Code, an API model or another agent CLI - mixed in one team
+    - The team lead hands out work in short briefs (@developer ...), and the app brings the reports back to it
+    - An empty start with a setup tutorial - pick the team lead, add a starter team or your own agents, and remove agents or give them skills from the app
+    - Tokens under every reply (and an estimated cost on Claude Code), with an automatic fresh start when a chat gets long
+    - Preset permissions - file edits are allowed, while commit, push, delete and deploy are blocked for Claude Code and API agents
+    - Telegram alerts and tasks, and every message in a local SQLite database
