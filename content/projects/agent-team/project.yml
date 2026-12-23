@@ -29,6 +29,7 @@ he:
   highlights:
     - חדר צוות - מתייגים כמה אייג'נטים בהודעה אחת (@מפתח, @משפטי), והם עונים במקביל
     - לוח משימות, סטטוס ויומן יומי בקבצי Markdown, שמנהל הצוות מעדכן בעצמו
+    - בונים את הצוות מתוך האפליקציה - מוסיפים ומוחקים אייג'נטים, ומגדירים לכל אחד סקילים
     - טוקנים ועלות משוערת מתחת לכל תשובה, ואיפוס אוטומטי כששיחה מתארכת
     - הרשאות מוגדרות מראש - עריכת קבצים מותרת, ו-commit, push, מחיקה ופריסה תמיד חסומים
     - אייג'נטים גם על GPT, Gemini או מודל מקומי, התראות ומשימות מטלגרם, וכל ההודעות במסד SQLite מקומי
@@ -39,6 +40,7 @@ en:
   highlights:
     - A team room - tag several agents in one message (@developer, @legal) and they answer in parallel
     - Task board, status and daily log in Markdown files that the team lead keeps up to date
+    - Build the team inside the app - add and remove agents, and choose the skills each one uses
     - Tokens and an estimated cost under every reply, with an automatic fresh start when a chat gets long
     - Preset permissions - file edits are allowed, while commit, push, delete and deploy are always blocked
     - Agents can also run on GPT, Gemini or a local model, with Telegram alerts and tasks, and every message in a local SQLite database
