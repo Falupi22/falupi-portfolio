@@ -2,7 +2,7 @@
 # Field guide: content/README.md
 
 # Position in lists (1 = first). featured: true = also on the home page.
-order: 6
+order: 7
 featured: false
 year: 2024
 repo: https://github.com/Falupi22/useful-chrome-extensions
